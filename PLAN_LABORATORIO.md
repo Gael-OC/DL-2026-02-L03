@@ -1,0 +1,80 @@
+# Plan de trabajo · Laboratorio 03 de Deep Learning
+
+**Gael Ortega y Johan Piñones.** La entrega es el **18 de diciembre de 2026**. La revisión interna será el **17 de diciembre a las 20:00**, hora de Santiago.
+
+El objetivo es comparar tres autoencoders y dos clasificadores de identidad en Olivetti y LFW y demostrar el flujo en una interfaz web. El equipo entregará el código Python en ZIP con README, el informe en PDF y un video de 10 minutos.
+
+## 1. Tablero de tareas
+
+Cada fila indica si hay dependencias y cuáles son. Las fechas son metas internas. Una tarea pasa de pendiente a en curso al iniciarla y a revisión cuando su evidencia está disponible. El responsable registra el siguiente paso o el bloqueo concreto.
+
+| Ficha | Responsable | Fecha | Depende de | Estado | Entregable y criterio de cierre |
+|---|---|---|---|---|---|
+| G1. Preparar datos y particiones | Gael | 11 dic. | Ninguna | Pendiente | Cargar Olivetti y LFW, guardar conteos, etiquetas, índices y selección LFW. Verificar las tres particiones por identidad. |
+| G2. Implementar CAE, CVAE y CAAE | Gael | 12 dic. | Ninguna | Pendiente | Implementar las tres familias y probar con imágenes sintéticas. Verificar pérdidas, gradientes, formas de 32 y 64 y recarga de pesos. |
+| G3. Implementar el ejecutor | Gael | 12 dic. | Ninguna | Pendiente | Desarrollar entrenamiento, extracción, normalización, Optuna y exportación de métricas. Probar con entradas sintéticas y un clasificador de prueba que cumpla la interfaz de la sección 2. |
+| J1. Implementar CNN propia y FCN-1D | Johan | 11 dic. | Ninguna | Pendiente | Entregar la CNN propia y el adaptador a la FCN de tsai según la interfaz de la sección 2. Probar un paso de entrenamiento con lotes sintéticos de 32 y 64 componentes y justificar canales, kernels y parámetros. |
+| J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Pendiente | Entregar la interfaz Streamlit. Probar selectores, original, reconstrucción, identidad real y predicción con las respuestas de prueba de la sección 2. |
+| I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Pendiente | Ejecutar el flujo de datos, encoder y ambos clasificadores en una prueba corta. Medir tiempos con Olivetti y LFW usando TRAIN y VAL. |
+| G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Pendiente | Completar los 24 estudios. Registrar los 240 trials previstos, sus estados, la configuración ganadora y su checkpoint. |
+| I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Pendiente | Conectar el catálogo y la función de inferencia. Comprobar que la web reproduce la predicción del ejecutor con pesos del piloto. |
+| G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Pendiente | Congelar la selección, entrenar las configuraciones con 42, 123 y 2026 y verificar las 72 evaluaciones finales en TEST. |
+| G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Pendiente | Generar tablas, figuras y un índice que relacione cada resultado con su configuración y corrida. |
+| G7. Redactar el informe | Gael | 16–17 dic. | G6 | Pendiente | PDF en el formato del curso, cotejado con las tablas y figuras finales. |
+| G8. Grabar el video | Gael | 16–17 dic. | G6 e I2 | Pendiente | Video de 10 minutos con método, resultados y demostración. |
+| F1. Revisar la entrega | Ambos | 17 dic., 20:00 | G7, G8 e I2 | Pendiente | ZIP probado desde una carpeta limpia. Verificar que el código, el PDF y el video correspondan a los mismos resultados. |
+| F2. Entregar | Gael | 18 dic. | F1 | Pendiente | Subir el PDF, el ZIP y el video y verificar su recepción. |
+
+## 2. Trabajo en paralelo
+
+- **Gael** trabaja en `codex/pipeline` y mantiene los módulos de datos, autoencoders, entrenamiento, Optuna, evaluación e inferencia. Puede iniciar G1, G2 y G3 desde el primer día. G2 y G3 se comprueban primero con datos de prueba.
+- **Johan** implementa los clasificadores en `lab03/clasificadores.py` desde `codex/clasificadores` y la interfaz en `app.py` desde `codex/demo`. Puede iniciar J1 y J2 desde el primer día. Para J1 usa códigos sintéticos y para J2 usa funciones de prueba con los formatos definidos abajo.
+- El 12 se unen datos, autoencoders, ejecutor y clasificadores. La web se integra en I2 cuando estén listos J2 e I1.
+- Si J1 se atrasa, Gael puede seguir validando el ejecutor con el clasificador de prueba. El piloto real y Optuna dependen de los modelos de J1. Si J2 se atrasa, las corridas pueden avanzar y la integración web se retoma al cerrar esa ficha.
+
+### Interfaces definidas para la implementación
+
+#### Datos y clasificadores
+
+- Los datos entregan imágenes grises `float32` en `[0,1]` con forma `[B,1,64,64]`. Las etiquetas son `int64` en `0..C-1`, con `C` igual a la cantidad de identidades. Guardar el mapa de etiquetas y los índices globales del conjunto preparado.
+- El encoder entrega códigos `[B,d]`, con `d` igual a 32 o 64. El ejecutor normaliza cada coordenada con estadísticas de TRAIN y agrega el eje de canal para entregar códigos `float32` de forma `[B,1,d]`.
+- `lab03/clasificadores.py` exporta `crear_clasificador(tipo, d, C, params)`. Acepta `cnn1d` o `fcn1d` como `tipo` y devuelve un `torch.nn.Module` nuevo. El modelo recibe `[B,1,d]` y devuelve logits `[B,C]`. El ejecutor usa esos logits con entropía cruzada y se encarga del dispositivo, el optimizador y los lotes.
+
+| `tipo` | Claves de `params` y valores |
+|---|---|
+| `cnn1d` | `width` en 16 o 32, `kernel` en 3 o 5 y `dropout` en `0.0`, `0.2` o `0.4`. `width` indica los canales de la primera convolución. |
+| `fcn1d` | `width` en 16 o 32. Pasar `c_in=1`, `c_out=C`, capas `[width, 2*width, width]` y kernels `[7, 5, 3]` a la FCN de tsai. |
+
+En J1, usar `B=4`, `C=5` y ambas dimensiones para comprobar la forma de los logits y ejecutar un paso de entrenamiento por modelo. La configuración de prueba usa `width=16` para ambos, con `kernel=3` y `dropout=0.2` para la CNN.
+
+#### Inferencia y web
+
+- `lab03/inferencia.py` exporta `catalogo()`. Devuelve un diccionario cuya clave `modelos` contiene una lista de combinaciones disponibles con los campos `base`, `encoder`, `d` y `clasificador`. La clave `fotos` mapea cada base a una lista de índices enteros del conjunto preparado. Las bases son `olivetti` y `lfw`. Los encoders son `cae`, `cvae` y `caae`. La demo final ofrece fotos de TEST con pesos de semilla 42.
+- `predecir(base, encoder, d, clasificador, indice)` usa los pesos y las estadísticas de TRAIN guardados. Toma el argmax de los logits y devuelve un diccionario con cuatro campos. `original` y `reconstruccion` son arrays NumPy `float32` de forma `[64,64]` en `[0,1]`. `identidad_real` e `identidad_predicha` son cadenas del mapa de etiquetas. Una combinación o foto fuera del catálogo produce `ValueError`. Un artefacto faltante produce `FileNotFoundError`.
+- `app.py` define `mostrar_app(catalogo, predecir)`. En J2, pasar funciones de prueba. Al iniciar con `python -m streamlit run app.py`, importar las funciones reales desde `lab03/inferencia.py` y pasarlas a esa misma pantalla. Filtrar los selectores en orden de base, encoder, dimensión, clasificador y foto. Mostrar un mensaje si `modelos` está vacío y presentar los errores de inferencia en pantalla.
+
+Para J2, usar este catálogo de prueba y una respuesta con dos imágenes sintéticas de 64 × 64 y dos etiquetas de ejemplo.
+
+```json
+{
+  "modelos": [{"base": "olivetti", "encoder": "cae", "d": 32, "clasificador": "cnn1d"}],
+  "fotos": {"olivetti": [0, 1]}
+}
+```
+
+## 3. Protocolo antes de entrenar
+
+1. **Material inicial.** Usar el notebook adjunto como guía del CAE y de la búsqueda de ejemplo. El JSON es una copia del notebook. Las fotos se obtienen con los cargadores públicos. [Olivetti](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_olivetti_faces.html) · [LFW](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_lfw_people.html)
+2. **Selección y particiones.** Olivetti aporta 400 fotos de 40 personas. Para LFW, reconstruir la selección siguiendo la guía anterior de Machine Learning sobre rostros. Usar *funneled*, exigir al menos 20 fotos por persona y conservar hasta 50 identidades, ordenadas por frecuencia con desempate alfabético. Guardar la selección y convertir las fotos a gris de 64 × 64. Con semilla 42, separar 25 % para TEST y 20 % del resto para VAL, aproximadamente 60/15/25. Comprobar que las fotos de las particiones sean distintas y que las tres contengan todas las identidades. Compartir exactamente los mismos índices entre métodos.
+3. **Autoencoders.** Compartir un tronco convolucional y comparar CAE, CVAE y CAAE con códigos de 32 y 64. Usar como presupuesto inicial Adam, batch 32, hasta 30 épocas y parada tras 10 épocas sin mejorar MSE de VAL. CAE usa reconstrucción. CVAE incorpora KL con `β=0,1` y entrega la media latente para reconocimiento. CAAE alterna reconstrucción, entrenamiento del discriminador y regularización del encoder con `λ=0,1` como punto de partida. Fijar y registrar la configuración de cada familia usando TRAIN y VAL antes de Optuna.
+4. **Clasificadores.** Congelar el encoder y calcular media y desviación de cada coordenada de `z` con TRAIN. Usar los mismos códigos y etiquetas con CNN 1D propia y FCN-1D de tsai. La CNN puede conservar la posición con `Flatten`. La FCN usa los kernels 7, 5 y 3 y promedio global. [FCN de tsai](https://timeseriesai.github.io/tsai/models.fcn.html)
+5. **Búsqueda.** Dos bases × tres encoders × dos dimensiones × dos clasificadores dan 24 estudios. Cada uno usa 10 trials, con un trial base incluido, semilla 42 y los rangos de la diapositiva 66. Entrenar hasta 50 épocas, guardar la mejor por macro-F1 de VAL y usar la poda de la pauta tras tres trials y diez épocas, con revisión cada cinco. Guardar SQLite, CSV, estados y checkpoints. El piloto trabaja dentro de TRAIN y VAL.
+6. **Evaluación final.** Sellar las configuraciones ganadoras antes de abrir TEST. Reentrenar con semillas 42, 123 y 2026. Por base, dimensión, método y semilla, ambos clasificadores comparten el encoder. Evaluar TEST una vez por ejecución final y guardar las 72 evaluaciones y sus tiempos.
+7. **Cómputo.** Partir en CPU local. Medir el 12 los tiempos por época de los encoders y de los clasificadores con LFW. Si la proyección excede el 15 al mediodía, verificar el acceso al servidor del curso y trasladar primero LFW. Registrar equipo, hilos y versiones.
+
+## 4. Evidencia y cierre
+
+- Guardar por base las métricas de macro-F1 y accuracy con media y desviación entre semillas, además de matrices de confusión, MSE por píxel, curvas, originales frente a reconstrucciones, parámetros y tiempos. Generar una proyección 2D exploratoria sobre códigos TRAIN.
+- Preparar una tabla con la configuración base, la ganadora, su diferencia de macro-F1 en VAL y los trials completados, podados y fallidos. Preparar la comparación pareada CNN frente a FCN sobre las mismas fotos por semilla.
+- Dejar los checkpoints, las particiones, el mapa de etiquetas y la normalización vinculados a cada corrida. El ZIP debe incluir dependencias e instrucciones de reproducción. Verificar la interfaz con ambas bases, ambos clasificadores y pesos guardados.
+- Con los resultados cerrados, Gael redacta el informe y graba el video. En la revisión conjunta del 17, comparar las cifras del PDF y del video con las tablas y probar la demo desde el ZIP.
