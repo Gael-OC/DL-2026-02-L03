@@ -2,6 +2,8 @@
 
 El [plan de trabajo](../PLAN_LABORATORIO.md) fija las interfaces y los criterios de cierre. Estas pruebas permiten trabajar con entradas sintéticas antes de integrar las bases.
 
+El [notebook del profesor](DL_Lab03_CAE_PyTorch.ipynb) acompaña la guía como material de consulta, con sus celdas y salidas originales.
+
 ## J1 · Clasificadores
 
 Probar ambas redes con un lote de cuatro ejemplos y cinco clases. Repetir con `d=32` y `d=64`. Esta celda solo prepara las entradas.
