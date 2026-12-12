@@ -1,0 +1,349 @@
+{
+  "base": "olivetti",
+  "seed": 42,
+  "shape": [
+    400,
+    1,
+    64,
+    64
+  ],
+  "classes": [
+    {
+      "label": 0,
+      "name": "ID 00",
+      "count": 10
+    },
+    {
+      "label": 1,
+      "name": "ID 01",
+      "count": 10
+    },
+    {
+      "label": 2,
+      "name": "ID 02",
+      "count": 10
+    },
+    {
+      "label": 3,
+      "name": "ID 03",
+      "count": 10
+    },
+    {
+      "label": 4,
+      "name": "ID 04",
+      "count": 10
+    },
+    {
+      "label": 5,
+      "name": "ID 05",
+      "count": 10
+    },
+    {
+      "label": 6,
+      "name": "ID 06",
+      "count": 10
+    },
+    {
+      "label": 7,
+      "name": "ID 07",
+      "count": 10
+    },
+    {
+      "label": 8,
+      "name": "ID 08",
+      "count": 10
+    },
+    {
+      "label": 9,
+      "name": "ID 09",
+      "count": 10
+    },
+    {
+      "label": 10,
+      "name": "ID 10",
+      "count": 10
+    },
+    {
+      "label": 11,
+      "name": "ID 11",
+      "count": 10
+    },
+    {
+      "label": 12,
+      "name": "ID 12",
+      "count": 10
+    },
+    {
+      "label": 13,
+      "name": "ID 13",
+      "count": 10
+    },
+    {
+      "label": 14,
+      "name": "ID 14",
+      "count": 10
+    },
+    {
+      "label": 15,
+      "name": "ID 15",
+      "count": 10
+    },
+    {
+      "label": 16,
+      "name": "ID 16",
+      "count": 10
+    },
+    {
+      "label": 17,
+      "name": "ID 17",
+      "count": 10
+    },
+    {
+      "label": 18,
+      "name": "ID 18",
+      "count": 10
+    },
+    {
+      "label": 19,
+      "name": "ID 19",
+      "count": 10
+    },
+    {
+      "label": 20,
+      "name": "ID 20",
+      "count": 10
+    },
+    {
+      "label": 21,
+      "name": "ID 21",
+      "count": 10
+    },
+    {
+      "label": 22,
+      "name": "ID 22",
+      "count": 10
+    },
+    {
+      "label": 23,
+      "name": "ID 23",
+      "count": 10
+    },
+    {
+      "label": 24,
+      "name": "ID 24",
+      "count": 10
+    },
+    {
+      "label": 25,
+      "name": "ID 25",
+      "count": 10
+    },
+    {
+      "label": 26,
+      "name": "ID 26",
+      "count": 10
+    },
+    {
+      "label": 27,
+      "name": "ID 27",
+      "count": 10
+    },
+    {
+      "label": 28,
+      "name": "ID 28",
+      "count": 10
+    },
+    {
+      "label": 29,
+      "name": "ID 29",
+      "count": 10
+    },
+    {
+      "label": 30,
+      "name": "ID 30",
+      "count": 10
+    },
+    {
+      "label": 31,
+      "name": "ID 31",
+      "count": 10
+    },
+    {
+      "label": 32,
+      "name": "ID 32",
+      "count": 10
+    },
+    {
+      "label": 33,
+      "name": "ID 33",
+      "count": 10
+    },
+    {
+      "label": 34,
+      "name": "ID 34",
+      "count": 10
+    },
+    {
+      "label": 35,
+      "name": "ID 35",
+      "count": 10
+    },
+    {
+      "label": 36,
+      "name": "ID 36",
+      "count": 10
+    },
+    {
+      "label": 37,
+      "name": "ID 37",
+      "count": 10
+    },
+    {
+      "label": 38,
+      "name": "ID 38",
+      "count": 10
+    },
+    {
+      "label": 39,
+      "name": "ID 39",
+      "count": 10
+    }
+  ],
+  "splits": {
+    "train": {
+      "count": 240,
+      "by_label": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "val": {
+      "count": 60,
+      "by_label": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    "test": {
+      "count": 100,
+      "by_label": [
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2
+      ]
+    }
+  }
+}

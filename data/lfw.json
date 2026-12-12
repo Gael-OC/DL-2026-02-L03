@@ -1,0 +1,435 @@
+{
+  "base": "lfw",
+  "seed": 42,
+  "shape": [
+    2773,
+    1,
+    64,
+    64
+  ],
+  "classes": [
+    {
+      "label": 0,
+      "name": "George W Bush",
+      "count": 530
+    },
+    {
+      "label": 1,
+      "name": "Colin Powell",
+      "count": 236
+    },
+    {
+      "label": 2,
+      "name": "Tony Blair",
+      "count": 144
+    },
+    {
+      "label": 3,
+      "name": "Donald Rumsfeld",
+      "count": 121
+    },
+    {
+      "label": 4,
+      "name": "Gerhard Schroeder",
+      "count": 109
+    },
+    {
+      "label": 5,
+      "name": "Ariel Sharon",
+      "count": 77
+    },
+    {
+      "label": 6,
+      "name": "Hugo Chavez",
+      "count": 71
+    },
+    {
+      "label": 7,
+      "name": "Junichiro Koizumi",
+      "count": 60
+    },
+    {
+      "label": 8,
+      "name": "Jean Chretien",
+      "count": 55
+    },
+    {
+      "label": 9,
+      "name": "John Ashcroft",
+      "count": 53
+    },
+    {
+      "label": 10,
+      "name": "Jacques Chirac",
+      "count": 52
+    },
+    {
+      "label": 11,
+      "name": "Serena Williams",
+      "count": 52
+    },
+    {
+      "label": 12,
+      "name": "Vladimir Putin",
+      "count": 49
+    },
+    {
+      "label": 13,
+      "name": "Luiz Inacio Lula da Silva",
+      "count": 48
+    },
+    {
+      "label": 14,
+      "name": "Gloria Macapagal Arroyo",
+      "count": 44
+    },
+    {
+      "label": 15,
+      "name": "Arnold Schwarzenegger",
+      "count": 42
+    },
+    {
+      "label": 16,
+      "name": "Jennifer Capriati",
+      "count": 42
+    },
+    {
+      "label": 17,
+      "name": "Laura Bush",
+      "count": 41
+    },
+    {
+      "label": 18,
+      "name": "Lleyton Hewitt",
+      "count": 41
+    },
+    {
+      "label": 19,
+      "name": "Alejandro Toledo",
+      "count": 39
+    },
+    {
+      "label": 20,
+      "name": "Hans Blix",
+      "count": 39
+    },
+    {
+      "label": 21,
+      "name": "Nestor Kirchner",
+      "count": 37
+    },
+    {
+      "label": 22,
+      "name": "Andre Agassi",
+      "count": 36
+    },
+    {
+      "label": 23,
+      "name": "Alvaro Uribe",
+      "count": 35
+    },
+    {
+      "label": 24,
+      "name": "Megawati Sukarnoputri",
+      "count": 33
+    },
+    {
+      "label": 25,
+      "name": "Silvio Berlusconi",
+      "count": 33
+    },
+    {
+      "label": 26,
+      "name": "Tom Ridge",
+      "count": 33
+    },
+    {
+      "label": 27,
+      "name": "Kofi Annan",
+      "count": 32
+    },
+    {
+      "label": 28,
+      "name": "Roh Moo-hyun",
+      "count": 32
+    },
+    {
+      "label": 29,
+      "name": "Vicente Fox",
+      "count": 32
+    },
+    {
+      "label": 30,
+      "name": "David Beckham",
+      "count": 31
+    },
+    {
+      "label": 31,
+      "name": "John Negroponte",
+      "count": 31
+    },
+    {
+      "label": 32,
+      "name": "Guillermo Coria",
+      "count": 30
+    },
+    {
+      "label": 33,
+      "name": "Recep Tayyip Erdogan",
+      "count": 30
+    },
+    {
+      "label": 34,
+      "name": "Bill Clinton",
+      "count": 29
+    },
+    {
+      "label": 35,
+      "name": "Mahmoud Abbas",
+      "count": 29
+    },
+    {
+      "label": 36,
+      "name": "Jack Straw",
+      "count": 28
+    },
+    {
+      "label": 37,
+      "name": "Juan Carlos Ferrero",
+      "count": 28
+    },
+    {
+      "label": 38,
+      "name": "Ricardo Lagos",
+      "count": 27
+    },
+    {
+      "label": 39,
+      "name": "Gray Davis",
+      "count": 26
+    },
+    {
+      "label": 40,
+      "name": "Rudolph Giuliani",
+      "count": 26
+    },
+    {
+      "label": 41,
+      "name": "Tom Daschle",
+      "count": 25
+    },
+    {
+      "label": 42,
+      "name": "Atal Bihari Vajpayee",
+      "count": 24
+    },
+    {
+      "label": 43,
+      "name": "Jeremy Greenstock",
+      "count": 24
+    },
+    {
+      "label": 44,
+      "name": "Winona Ryder",
+      "count": 24
+    },
+    {
+      "label": 45,
+      "name": "Jose Maria Aznar",
+      "count": 23
+    },
+    {
+      "label": 46,
+      "name": "Saddam Hussein",
+      "count": 23
+    },
+    {
+      "label": 47,
+      "name": "Tiger Woods",
+      "count": 23
+    },
+    {
+      "label": 48,
+      "name": "George Robertson",
+      "count": 22
+    },
+    {
+      "label": 49,
+      "name": "Hamid Karzai",
+      "count": 22
+    }
+  ],
+  "splits": {
+    "train": {
+      "count": 1663,
+      "by_label": [
+        317,
+        141,
+        86,
+        73,
+        66,
+        46,
+        42,
+        36,
+        33,
+        32,
+        31,
+        31,
+        30,
+        29,
+        26,
+        25,
+        25,
+        25,
+        25,
+        23,
+        23,
+        22,
+        22,
+        21,
+        20,
+        20,
+        20,
+        19,
+        19,
+        19,
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        17,
+        17,
+        16,
+        15,
+        16,
+        15,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ]
+    },
+    "val": {
+      "count": 416,
+      "by_label": [
+        80,
+        36,
+        22,
+        18,
+        16,
+        12,
+        11,
+        9,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "test": {
+      "count": 694,
+      "by_label": [
+        133,
+        59,
+        36,
+        30,
+        27,
+        19,
+        18,
+        15,
+        14,
+        13,
+        13,
+        13,
+        12,
+        12,
+        11,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10,
+        9,
+        9,
+        9,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5
+      ]
+    }
+  },
+  "selection": {
+    "funneled": true,
+    "min_faces_per_person": 20,
+    "max_identities": 50,
+    "order": "count_desc_then_name_asc"
+  }
+}
