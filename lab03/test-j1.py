@@ -1,7 +1,7 @@
-# este archivo es de prueba y no es necesario
+# este archivo es de prueba y no es necesario, ejecutar desde la carpeta lab03/
 import torch
 import torch.nn as nn
-from lab03.clasificadores import crear_clasificador
+from clasificadores import crear_clasificador
 
 def total_params(modelo: nn.Module) -> int:
     return sum(p.numel() for p in modelo.parameters() if p.requires_grad)
