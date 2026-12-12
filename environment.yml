@@ -1,0 +1,17 @@
+name: dl-lab03
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pillow>=9.1
+  - scikit-learn
+  - scipy
+  - matplotlib
+  - pip:
+      - torch
+      - tsai
+      - optuna
+      - streamlit
