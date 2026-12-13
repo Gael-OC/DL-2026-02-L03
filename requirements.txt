@@ -3,3 +3,4 @@ Pillow>=9.1
 scikit-learn
 scipy
 torch
+optuna
