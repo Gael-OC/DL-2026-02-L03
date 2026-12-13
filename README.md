@@ -35,6 +35,31 @@ python -m lab03.ejecutor --base sintetica --encoder cvae --dimension 64 --salida
 
 Usa una carpeta nueva para cada corrida. El ejecutor guarda la configuración, el checkpoint del encoder, las estadísticas de TRAIN y las métricas de VAL. Cada clasificador guarda además su estudio SQLite, el CSV de trials y los checkpoints. Con los clasificadores de J1 integrados y los NPZ preparados, `--base olivetti` y `--base lfw` ejecutan ambos clasificadores por defecto para la representación elegida.
 
+## Reproducir el piloto I1
+
+Con `data/olivetti.npz` y `data/lfw.npz` preparados, ejecuta desde la raíz del repositorio. El piloto usó CPU con dos hilos, semilla 42, una época por autoencoder y una época en cada trial base de la CNN 1D y la FCN-1D. Los tiempos se midieron en el commit `633782f`.
+
+```sh
+(
+  set -e
+  mkdir -p .local
+  salida=$(mktemp -d .local/i1.XXXXXX)
+  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 VECLIB_MAXIMUM_THREADS=2 MKL_NUM_THREADS=2
+  for base in olivetti lfw; do
+    for encoder in cae cvae caae; do
+      for d in 32 64; do
+        python -m lab03.ejecutor --base "$base" --encoder "$encoder" --dimension "$d" \
+          --epocas-encoder 1 --epocas-clasificador 1 --trials 1 --hilos 2 \
+          --salida "$salida/$base-$encoder-d$d"
+      done
+    done
+  done
+  printf 'Resultados en %s\n' "$salida"
+)
+```
+
+La ejecución original se guardó en `.local/i1-2026-12-13.99bQSn/`. Por ejemplo, `lfw-cvae-d64/metricas.json` contiene las métricas de esa representación, y los subdirectorios `cnn1d/` y `fcn1d/` contienen sus estudios y checkpoints. La descarga reúne los 12 directorios, los 36 checkpoints y el registro de ejecución. [Descargar el piloto completo](https://github.com/Gael-OC/DL-2026-02-L03/releases/download/piloto-i1-2026-12-13/piloto-i1-2026-12-13.tar.gz) · [Tiempos y métricas por combinación](docs/tiempos-piloto-i1.csv).
+
 ## Salida de las pruebas de J1
 
 ```text
