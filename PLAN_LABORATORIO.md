@@ -10,12 +10,12 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 
 | Ficha | Responsable | Fecha | Depende de | Estado | Entregable y criterio de cierre |
 |---|---|---|---|---|---|
-| G1. Preparar datos y particiones | Gael | 11 dic. | Ninguna | En revisión | Datos e índices generados con semilla 42. Todas las identidades están presentes en TRAIN, VAL y TEST, sin fotos compartidas. Evidencia en [Olivetti](data/olivetti.json) y [LFW](data/lfw.json). |
-| G2. Implementar CAE, CVAE y CAAE | Gael | 12 dic. | Ninguna | En revisión | Las tres familias pasaron las [pruebas sintéticas](lab03/test_autoencoders.py) de pérdidas, gradientes, formas de 32 y 64 y recarga de pesos. |
-| G3. Implementar el ejecutor | Gael | 12 dic. | Ninguna | En revisión | El ejecutor pasó las [pruebas sintéticas](lab03/test_ejecutor.py) de entrenamiento, extracción, normalización con TRAIN, búsqueda Optuna y exportación con un clasificador de prueba. |
+| G1. Preparar datos y particiones | Gael | 11 dic. | Ninguna | Completada | Datos e índices generados con semilla 42. Todas las identidades están presentes en TRAIN, VAL y TEST, sin fotos compartidas. Evidencia en [Olivetti](data/olivetti.json) y [LFW](data/lfw.json). |
+| G2. Implementar CAE, CVAE y CAAE | Gael | 12 dic. | Ninguna | Completada | Las tres familias pasaron las [pruebas sintéticas](lab03/test_autoencoders.py) de pérdidas, gradientes, formas de 32 y 64 y recarga de pesos. |
+| G3. Implementar el ejecutor | Gael | 12 dic. | Ninguna | Completada | El ejecutor pasó las [pruebas sintéticas](lab03/test_ejecutor.py) de entrenamiento, extracción, normalización con TRAIN, búsqueda Optuna y exportación con un clasificador de prueba. |
 | J1. Implementar CNN propia y FCN-1D | Johan | 11 dic. | Ninguna | Completada | Entregar la CNN propia y el adaptador a la FCN de tsai según la interfaz de la sección 2. Probar un paso de entrenamiento con lotes sintéticos de 32 y 64 componentes y justificar canales, kernels y parámetros. |
 | J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Pendiente | Entregar la interfaz Streamlit. Probar selectores, original, reconstrucción, identidad real y predicción con las respuestas de prueba de la sección 2. |
-| I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Pendiente | Ejecutar el flujo de datos, encoder y ambos clasificadores en una prueba corta. Medir tiempos con Olivetti y LFW usando TRAIN y VAL. |
+| I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Completada | Piloto del 13 dic. con 12 representaciones y 24 trials base completados en TRAIN y VAL. [Tiempos y métricas del piloto](docs/tiempos-piloto-i1.csv). |
 | G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Pendiente | Completar los 24 estudios. Registrar los 240 trials previstos, sus estados, la configuración ganadora y su checkpoint. |
 | I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Pendiente | Conectar el catálogo y la función de inferencia. Comprobar que la web reproduce la predicción del ejecutor con pesos del piloto. |
 | G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Pendiente | Congelar la selección, entrenar las configuraciones con 42, 123 y 2026 y verificar las 72 evaluaciones finales en TEST. |
@@ -73,6 +73,14 @@ Para J2, usar este catálogo de prueba y una respuesta con dos imágenes sintét
 7. **Cómputo.** Partir en CPU local. Medir el 12 los tiempos por época de los encoders y de los clasificadores con LFW. Si la proyección excede el 15 al mediodía, verificar el acceso al servidor del curso y trasladar primero LFW. Registrar equipo, hilos y versiones.
 
 ## 4. Evidencia y cierre
+
+### Piloto I1 · 13 de diciembre de 2026
+
+Se ejecutó el commit `633782f` con semilla 42, una época por autoencoder y una época por clasificador en cada trial base. Olivetti usó 240 imágenes de TRAIN y 60 de VAL. LFW usó 1663 de TRAIN y 416 de VAL. Los dos clasificadores compartieron el encoder y la normalización calculada con TRAIN en cada representación.
+
+La prueba usó un MacBook Air con CPU Apple M2, 24 GB de memoria, macOS 27.2.1 y dos hilos de PyTorch. Versiones del entorno `Python 3.10.21`, `torch 2.14.0`, `tsai 1.0.1`, `optuna 5.1.0`, `numpy 2.2.6` y `scikit-learn 1.7.2`.
+
+Los tiempos de ajuste incluyen la validación de cada época. Al extrapolarlos a 30 épocas por encoder y 10 trials de hasta 50 épocas por estudio, el tiempo de cómputo estimado para G4 es de unos 34 minutos antes de añadir la inicialización y la escritura de artefactos. [Mediciones por combinación](docs/tiempos-piloto-i1.csv).
 
 - Guardar por base las métricas de macro-F1 y accuracy con media y desviación entre semillas, además de matrices de confusión, MSE por píxel, curvas, originales frente a reconstrucciones, parámetros y tiempos. Generar una proyección 2D exploratoria sobre códigos TRAIN.
 - Preparar una tabla con la configuración base, la ganadora, su diferencia de macro-F1 en VAL y los trials completados, podados y fallidos. Preparar la comparación pareada CNN frente a FCN sobre las mismas fotos por semilla.
