@@ -72,6 +72,27 @@ python -m streamlit run lab03/app.py
 
 La demo usa las fotos de VAL por defecto y busca los pesos en `.local/piloto-i1-2026-12-13/`. Para usar otra carpeta de corridas, indica su ruta en `LAB03_RESULTADOS`. La demo final puede seleccionar las fotos de TEST con `LAB03_PARTICION=test` una vez fijados los modelos de la evaluación final.
 
+## Ejecutar la búsqueda de Optuna (G4)
+
+Con ambas bases preparadas, ejecuta las 12 representaciones en una carpeta nueva. El ejecutor usa la semilla 42 y entrena con TRAIN y VAL. Cada representación genera dos estudios de 10 trials, con un máximo de 30 épocas por autoencoder y de 50 por trial.
+
+```sh
+(
+  set -e
+  mkdir -p .local
+  salida=$(mktemp -d .local/g4.XXXXXX)
+  for base in olivetti lfw; do
+    for encoder in cae cvae caae; do
+      for d in 32 64; do
+        python -m lab03.ejecutor --base "$base" --encoder "$encoder" --dimension "$d" \
+          --salida "$salida/$base-$encoder-d$d"
+      done
+    done
+  done
+  printf 'Resultados en %s\n' "$salida"
+)
+```
+
 ## Salida de las pruebas de J1
 
 ```text

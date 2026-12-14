@@ -16,7 +16,7 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 | J1. Implementar CNN propia y FCN-1D | Johan | 11 dic. | Ninguna | Completada | Entregar la CNN propia y el adaptador a la FCN de tsai según la interfaz de la sección 2. Probar un paso de entrenamiento con lotes sintéticos de 32 y 64 componentes y justificar canales, kernels y parámetros. |
 | J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Completada | Interfaz Streamlit verificada con datos simulados en los modos normal, catálogo vacío y error de inferencia. |
 | I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Completada | Piloto del 13 dic. con 12 representaciones y 24 trials base completados en TRAIN y VAL. [Tiempos y métricas del piloto](docs/tiempos-piloto-i1.csv). |
-| G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Pendiente | Completar los 24 estudios. Registrar los 240 trials previstos, sus estados, la configuración ganadora y su checkpoint. |
+| G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Completada | 24 estudios cerrados con 240 trials registrados. [Comparación del trial base y el ganador de cada estudio](docs/resultados-g4.csv). |
 | I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Completada | Paridad con el ejecutor verificada en las 24 combinaciones del piloto. La interfaz mostró la foto, la reconstrucción y la predicción en ambas bases con fotos de VAL. [Abrir la demo](README.md#abrir-la-demo-con-los-pesos-del-piloto). |
 | G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Pendiente | Congelar la selección, entrenar las configuraciones con 42, 123 y 2026 y verificar las 72 evaluaciones finales en TEST. |
 | G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Pendiente | Generar tablas, figuras y un índice que relacione cada resultado con su configuración y corrida. |
@@ -81,6 +81,12 @@ Se ejecutó el commit `633782f` con semilla 42, una época por autoencoder y una
 La prueba usó un MacBook Air con CPU Apple M2, 24 GB de memoria, macOS 27.2.1 y dos hilos de PyTorch. Versiones del entorno `Python 3.10.21`, `torch 2.14.0`, `tsai 1.0.1`, `optuna 5.1.0`, `numpy 2.2.6` y `scikit-learn 1.7.2`.
 
 Los tiempos de ajuste incluyen la validación de cada época. Al extrapolarlos a 30 épocas por encoder y 10 trials de hasta 50 épocas por estudio, el tiempo de cómputo estimado para G4 es de unos 34 minutos antes de añadir la inicialización y la escritura de artefactos. [Mediciones por combinación](docs/tiempos-piloto-i1.csv).
+
+### Búsqueda G4 · 14 de diciembre de 2026
+
+La corrida con semilla 42 terminó con 186 trials completados, 54 podados y 0 fallidos. Se ejecutó en CPU con dos procesos de dos hilos y tomó 19 min 33 s de cómputo medido. Se recargaron los 24 checkpoints ganadores y se reprodujeron sus métricas de VAL. Las rutas de la tabla son relativas a `.local/g4-2026-12-14.KTUrNr/`, donde se guardaron las bases de Optuna, los checkpoints, los parámetros ganadores y el entorno de ejecución.
+
+### Evidencia de la evaluación final
 
 - Guardar por base las métricas de macro-F1 y accuracy con media y desviación entre semillas, además de matrices de confusión, MSE por píxel, curvas, originales frente a reconstrucciones, parámetros y tiempos. Generar una proyección 2D exploratoria sobre códigos TRAIN.
 - Preparar una tabla con la configuración base, la ganadora, su diferencia de macro-F1 en VAL y los trials completados, podados y fallidos. Preparar la comparación pareada CNN frente a FCN sobre las mismas fotos por semilla.
