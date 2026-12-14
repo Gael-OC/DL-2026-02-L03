@@ -133,7 +133,7 @@ def mostrar_app(catalogo: CatalogoFn, predecir: PredecirFn) -> None:
 
 
 def _cargar_funciones_reales() -> tuple[CatalogoFn, PredecirFn]:
-    from inferencia import catalogo, predecir  # type: ignore
+    from lab03.inferencia import catalogo, predecir
 
     return catalogo, predecir
 
@@ -141,7 +141,8 @@ def _cargar_funciones_reales() -> tuple[CatalogoFn, PredecirFn]:
 if __name__ == "__main__":
     try:
         cat_fn, pred_fn = _cargar_funciones_reales()
-        mostrar_app(cat_fn, pred_fn)
     except Exception as exc:
         st.set_page_config(page_title="Lab 03 · Error de carga", layout="wide")
-        st.error(f"No se pudo inicializar `inferencia`: {exc}")
+        st.error(f"No se pudo inicializar la inferencia: {exc}")
+    else:
+        mostrar_app(cat_fn, pred_fn)

@@ -60,6 +60,18 @@ Con `data/olivetti.npz` y `data/lfw.npz` preparados, ejecuta desde la raíz del 
 
 La ejecución original se guardó en `.local/i1-2026-12-13.99bQSn/`. Por ejemplo, `lfw-cvae-d64/metricas.json` contiene las métricas de esa representación, y los subdirectorios `cnn1d/` y `fcn1d/` contienen sus estudios y checkpoints. La descarga reúne los 12 directorios, los 36 checkpoints y el registro de ejecución. [Descargar el piloto completo](https://github.com/Gael-OC/DL-2026-02-L03/releases/download/piloto-i1-2026-12-13/piloto-i1-2026-12-13.tar.gz) · [Tiempos y métricas por combinación](docs/tiempos-piloto-i1.csv).
 
+## Abrir la demo con los pesos del piloto
+
+Prepara las dos bases y extrae el archivo del piloto en `.local/` desde la raíz del repositorio.
+
+```sh
+mkdir -p .local
+tar -xzf piloto-i1-2026-12-13.tar.gz -C .local
+python -m streamlit run lab03/app.py
+```
+
+La demo usa las fotos de VAL por defecto y busca los pesos en `.local/piloto-i1-2026-12-13/`. Para usar otra carpeta de corridas, indica su ruta en `LAB03_RESULTADOS`. La demo final puede seleccionar las fotos de TEST con `LAB03_PARTICION=test` una vez fijados los modelos de la evaluación final.
+
 ## Salida de las pruebas de J1
 
 ```text

@@ -1,8 +1,9 @@
-# test_j2_mock.py (no necesario en el ZIP final)
-# lanzar con: python -m streamlit run test_j2_mock.py
+# Desde la raíz: python -m streamlit run lab03/test_j2_mock.py -- --modo normal
+import argparse
+
 import numpy as np
-from typing import Literal
-from app import mostrar_app
+
+from lab03.app import mostrar_app
 
 def catalogo_mock():
     # Catálogo base de J2 según PLAN_LABORATORIO y guía de arranque
@@ -57,10 +58,10 @@ def predecir_error(base: str, encoder: str, d: int, clasificador: str, indice: i
 
 
 if __name__ == "__main__":
-    modo = Literal["normal", "vacio", "error"]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--modo", choices=("normal", "vacio", "error"), default="normal")
+    modo = parser.parse_args().modo
 
-    modo = input(f"Seleccionar modo: normal | vacio | error\n")
-    
     if modo == "vacio":
         mostrar_app(catalogo_vacio, predecir_mock)
     elif modo == "error":

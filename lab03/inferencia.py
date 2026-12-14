@@ -1,7 +1,10 @@
-# lab03/inferencia.py
+"""Carga pesos y estadísticas del ejecutor para la demo de Streamlit."""
+
 from __future__ import annotations
 
 import json
+import os
+from operator import index
 from pathlib import Path
 from typing import Any
 
@@ -10,159 +13,96 @@ import torch
 
 from .autoencoders import DIMENSIONS, ENCODERS, create_autoencoder
 from .clasificadores import crear_clasificador
+from .data import SEED
+from .ejecutor import CLASSIFIERS
+from .training import classifier_logits
 
+ROOT = Path(__file__).resolve().parents[1]
 BASES = ("olivetti", "lfw")
-CLASSIFIERS = ("cnn1d", "fcn1d")
+ModelKey = tuple[str, str, int, str]
 
 
-def _data_dir() -> Path:
-    return Path("data")
+def _photo_partition() -> str:
+    partition = os.environ.get("LAB03_PARTICION", "val")
+    if partition not in ("val", "test"):
+        raise ValueError("LAB03_PARTICION debe ser val o test.")
+    return partition
 
 
-def _runs_dir() -> Path:
-    # Ajusta aquí la ruta donde descomprimiste piloto-i1-2026-12-13.tar.gz (o las corridas de semilla 42)
-    return Path(".local/piloto-i1-2026-12-13")
-
-
-def _load_dataset(base: str) -> dict[str, np.ndarray]:
-    npz_path = _data_dir() / f"{base}.npz"
-    if not npz_path.exists():
-        raise FileNotFoundError(f"No se encontró el archivo de datos '{npz_path}'.")
-    with np.load(npz_path, allow_pickle=False) as archive:
-        return {key: archive[key] for key in archive.files}
-
-
-def _find_run_dir(base: str, encoder: str, d: int, clasificador: str) -> Path | None:
-    runs_root = _runs_dir()
-    if not runs_root.exists():
-        return None
-    for cfg_path in sorted(runs_root.rglob("configuracion.json")):
-        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-        if (
-            cfg.get("base") == base
-            and cfg.get("encoder") == encoder
-            and int(cfg.get("d", -1)) == int(d)
-            and (cfg_path.parent / clasificador / "best.json").exists()
-        ):
-            return cfg_path.parent
-    return None
+def _model_runs() -> dict[ModelKey, Path]:
+    root = Path(os.environ.get("LAB03_RESULTADOS", ROOT / ".local" / "piloto-i1-2026-12-13"))
+    runs: dict[ModelKey, Path] = {}
+    for path in sorted(root.rglob("configuracion.json")):
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+        base, encoder, dimension = cfg.get("base"), cfg.get("encoder"), cfg.get("d")
+        if base not in BASES or encoder not in ENCODERS or dimension not in DIMENSIONS or cfg.get("seed") != SEED:
+            continue
+        for classifier in CLASSIFIERS:
+            if (path.parent / classifier / "best.json").is_file():
+                runs.setdefault((base, encoder, dimension, classifier), path.parent)
+    return runs
 
 
 def catalogo() -> dict[str, Any]:
-    modelos: list[dict[str, Any]] = []
-    fotos: dict[str, list[int]] = {}
-
-    for base in BASES:
-        npz_path = _data_dir() / f"{base}.npz"
-        if npz_path.exists():
-            with np.load(npz_path, allow_pickle=False) as archive:
-                if "test" in archive.files:
-                    fotos[base] = [int(i) for i in np.sort(archive["test"]).tolist()]
-
-    runs_root = _runs_dir()
-    if runs_root.exists():
-        for cfg_path in sorted(runs_root.rglob("configuracion.json")):
-            run_dir = cfg_path.parent
-            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
-            base = cfg.get("base")
-            encoder = cfg.get("encoder")
-            try:
-                d = int(cfg.get("d"))
-            except (TypeError, ValueError):
-                continue
-            if base not in BASES or encoder not in ENCODERS or d not in DIMENSIONS:
-                continue
-            for clf in CLASSIFIERS:
-                if (run_dir / clf / "best.json").exists():
-                    modelos.append({
-                        "base": base,
-                        "encoder": encoder,
-                        "d": d,
-                        "clasificador": clf,
-                    })
-
-    return {"modelos": modelos, "fotos": fotos}
+    partition = _photo_partition()
+    models = [
+        {"base": base, "encoder": encoder, "d": dimension, "clasificador": classifier}
+        for base, encoder, dimension, classifier in _model_runs()
+    ]
+    photos = {}
+    for base in {model["base"] for model in models}:
+        path = ROOT / "data" / f"{base}.npz"
+        if path.is_file():
+            with np.load(path, allow_pickle=False) as data:
+                photos[base] = sorted(data[partition].tolist())
+    return {"modelos": models, "fotos": photos}
 
 
+@torch.inference_mode()
 def predecir(base: str, encoder: str, d: int, clasificador: str, indice: int) -> dict[str, Any]:
-    cat = catalogo()
-    idx_int = int(indice)
-    d_int = int(d)
+    key = (base, encoder, d, clasificador)
+    run = _model_runs().get(key)
+    if run is None:
+        raise ValueError(f"Combinación fuera del catálogo: {key}.")
 
-    valido = any(
-        m["base"] == base
-        and m["encoder"] == encoder
-        and int(m["d"]) == d_int
-        and m["clasificador"] == clasificador
-        for m in cat["modelos"]
-    )
-    fotos_disponibles = cat["fotos"].get(base, [])
-    if not valido or idx_int not in fotos_disponibles:
-        raise ValueError(
-            f"Combinación o foto fuera del catálogo: base={base!r}, encoder={encoder!r}, "
-            f"d={d_int!r}, clasificador={clasificador!r}, indice={idx_int!r}."
-        )
+    partition = _photo_partition()
+    try:
+        photo = index(indice)
+    except TypeError as error:
+        raise ValueError("El índice de la fotografía debe ser un entero.") from error
 
-    dataset = _load_dataset(base)
-    x_all = dataset["x"]
-    y_all = dataset["y"]
-    if idx_int < 0 or idx_int >= len(y_all):
-        raise ValueError(f"Índice {idx_int} fuera de rango para la base '{base}'.")
+    with np.load(ROOT / "data" / f"{base}.npz", allow_pickle=False) as data:
+        if photo not in data[partition]:
+            raise ValueError(f"La foto {photo} no pertenece a {partition.upper()} de {base}.")
+        image = data["x"][photo]
+        real_label = int(data["y"][photo])
+        classes = data["classes"].tolist()
+        train, val = data["train"], data["val"]
 
-    run_dir = _find_run_dir(base, encoder, d_int, clasificador)
-    if run_dir is None:
-        raise FileNotFoundError(
-            f"No se encontró carpeta de corrida para {(base, encoder, d_int, clasificador)}."
-        )
+    config = json.loads((run / "configuracion.json").read_text(encoding="utf-8"))
+    if classes != config["classes"]:
+        raise ValueError(f"Las clases de {base} difieren de las de la corrida {run.name}.")
+    with np.load(run / "normalizacion.npz", allow_pickle=False) as stats:
+        if not np.array_equal(train, stats["train"]) or not np.array_equal(val, stats["val"]):
+            raise ValueError(f"Las particiones de {base} difieren de las de la corrida {run.name}.")
+        mean = stats["mean"]
+        std = np.maximum(stats["std"], 1e-6)
 
-    best_path = run_dir / clasificador / "best.json"
-    enc_path = run_dir / "encoder.pt"
-    norm_path = run_dir / "normalizacion.npz"
-    for path in (best_path, enc_path, norm_path):
-        if not path.exists():
-            raise FileNotFoundError(f"Falta artefacto requerido: '{path}'.")
+    classifier_dir = run / clasificador
+    best = json.loads((classifier_dir / "best.json").read_text(encoding="utf-8"))
+    autoencoder = create_autoencoder(encoder, d).eval()
+    autoencoder.load_state_dict(torch.load(run / "encoder.pt", map_location="cpu", weights_only=True))
+    model = crear_clasificador(clasificador, d, len(classes), best["params"]).eval()
+    model.load_state_dict(torch.load(classifier_dir / best["checkpoint"], map_location="cpu", weights_only=True))
 
-    best_info = json.loads(best_path.read_text(encoding="utf-8"))
-    clf_path = run_dir / clasificador / best_info["checkpoint"]
-    if not clf_path.exists():
-        raise FileNotFoundError(f"Falta checkpoint del clasificador: '{clf_path}'.")
-
-    with np.load(norm_path, allow_pickle=False) as norm:
-        mean = np.asarray(norm["mean"], dtype=np.float32)
-        std = np.maximum(np.asarray(norm["std"], dtype=np.float32), 1e-6)
-
-    classes = [str(name) for name in dataset["classes"].tolist()]
-    x_img = np.asarray(x_all[idx_int], dtype=np.float32)  # [1, 64, 64]
-    y_real_idx = int(y_all[idx_int])
-
-    device = torch.device("cpu")
-    ae_model = create_autoencoder(encoder, d_int).to(device)
-    ae_model.load_state_dict(torch.load(enc_path, map_location=device, weights_only=True))
-    ae_model.eval()
-
-    clf_model = crear_clasificador(
-        clasificador,
-        d=d_int,
-        C=len(classes),
-        params=best_info.get("params", {}),
-    ).to(device)
-    clf_model.load_state_dict(torch.load(clf_path, map_location=device, weights_only=True))
-    clf_model.eval()
-
-    x_batch = torch.from_numpy(x_img).unsqueeze(0).to(device=device, dtype=torch.float32)
-    with torch.inference_mode():
-        recon_batch = ae_model(x_batch)
-        z_code = ae_model.encode(x_batch).cpu().numpy().astype(np.float32)
-        z_norm = ((z_code - mean) / std).astype(np.float32)
-        logits = clf_model(torch.from_numpy(z_norm).unsqueeze(1).to(device=device))
-        y_pred_idx = int(logits.argmax(dim=1).item())
-
-    original = np.clip(x_img[0], 0.0, 1.0).astype(np.float32)
-    reconstruccion = np.clip(recon_batch[0, 0].cpu().numpy(), 0.0, 1.0).astype(np.float32)
-
+    latent = autoencoder.encode(torch.from_numpy(image).unsqueeze(0))
+    reconstruction = autoencoder.decoder(latent)[0, 0].numpy()
+    normalized = torch.from_numpy((latent.numpy() - mean) / std)
+    scores = classifier_logits(model, normalized, len(classes))
+    predicted_label = scores.argmax(1).item()
     return {
-        "original": original,
-        "reconstruccion": reconstruccion,
-        "identidad_real": classes[y_real_idx],
-        "identidad_predicha": classes[y_pred_idx],
+        "original": image[0],
+        "reconstruccion": reconstruction,
+        "identidad_real": classes[real_label],
+        "identidad_predicha": classes[predicted_label],
     }

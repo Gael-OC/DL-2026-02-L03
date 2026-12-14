@@ -1,4 +1,5 @@
 .local/
+local/
 .vscode/
 __pycache__/
 /data/*.npz

@@ -14,10 +14,10 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 | G2. Implementar CAE, CVAE y CAAE | Gael | 12 dic. | Ninguna | Completada | Las tres familias pasaron las [pruebas sintéticas](lab03/test_autoencoders.py) de pérdidas, gradientes, formas de 32 y 64 y recarga de pesos. |
 | G3. Implementar el ejecutor | Gael | 12 dic. | Ninguna | Completada | El ejecutor pasó las [pruebas sintéticas](lab03/test_ejecutor.py) de entrenamiento, extracción, normalización con TRAIN, búsqueda Optuna y exportación con un clasificador de prueba. |
 | J1. Implementar CNN propia y FCN-1D | Johan | 11 dic. | Ninguna | Completada | Entregar la CNN propia y el adaptador a la FCN de tsai según la interfaz de la sección 2. Probar un paso de entrenamiento con lotes sintéticos de 32 y 64 componentes y justificar canales, kernels y parámetros. |
-| J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Pendiente | Entregar la interfaz Streamlit. Probar selectores, original, reconstrucción, identidad real y predicción con las respuestas de prueba de la sección 2. |
+| J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Completada | Interfaz Streamlit verificada con datos simulados en los modos normal, catálogo vacío y error de inferencia. |
 | I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Completada | Piloto del 13 dic. con 12 representaciones y 24 trials base completados en TRAIN y VAL. [Tiempos y métricas del piloto](docs/tiempos-piloto-i1.csv). |
 | G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Pendiente | Completar los 24 estudios. Registrar los 240 trials previstos, sus estados, la configuración ganadora y su checkpoint. |
-| I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Pendiente | Conectar el catálogo y la función de inferencia. Comprobar que la web reproduce la predicción del ejecutor con pesos del piloto. |
+| I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Completada | Paridad con el ejecutor verificada en las 24 combinaciones del piloto. La interfaz mostró la foto, la reconstrucción y la predicción en ambas bases con fotos de VAL. [Abrir la demo](README.md#abrir-la-demo-con-los-pesos-del-piloto). |
 | G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Pendiente | Congelar la selección, entrenar las configuraciones con 42, 123 y 2026 y verificar las 72 evaluaciones finales en TEST. |
 | G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Pendiente | Generar tablas, figuras y un índice que relacione cada resultado con su configuración y corrida. |
 | G7. Redactar el informe | Gael | 16–17 dic. | G6 | Pendiente | PDF en el formato del curso, cotejado con las tablas y figuras finales. |
@@ -28,7 +28,7 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 ## 2. Trabajo en paralelo
 
 - **Gael** trabaja en `lab03/pipeline` y mantiene los módulos de datos, autoencoders, entrenamiento, Optuna, evaluación e inferencia. Puede iniciar G1, G2 y G3 desde el primer día. G2 y G3 se comprueban primero con datos de prueba.
-- **Johan** implementa los clasificadores en `lab03/clasificadores.py` desde `lab03/clasificadores` y la interfaz en `app.py` desde `lab03/demo`. Puede iniciar J1 y J2 desde el primer día. Para J1 usa códigos sintéticos y para J2 usa funciones de prueba con los formatos definidos abajo.
+- **Johan** implementa los clasificadores en `lab03/clasificadores.py` desde `lab03/clasificadores` y la interfaz en `lab03/app.py` desde `lab03/demo`. Puede iniciar J1 y J2 desde el primer día. Para J1 usa códigos sintéticos y para J2 usa funciones de prueba con los formatos definidos abajo.
 - El 12 se unen datos, autoencoders, ejecutor y clasificadores. La web se integra en I2 cuando estén listos J2 e I1.
 - Si J1 se atrasa, Gael puede seguir validando el ejecutor con el clasificador de prueba. El piloto real y Optuna dependen de los modelos de J1. Si J2 se atrasa, las corridas pueden avanzar y la integración web se retoma al cerrar esa ficha.
 
@@ -51,7 +51,7 @@ En J1, usar `B=4`, `C=5` y ambas dimensiones para comprobar la forma de los logi
 
 - `lab03/inferencia.py` exporta `catalogo()`. Devuelve un diccionario cuya clave `modelos` contiene una lista de combinaciones disponibles con los campos `base`, `encoder`, `d` y `clasificador`. La clave `fotos` mapea cada base a una lista de índices enteros del conjunto preparado. Las bases son `olivetti` y `lfw`. Los encoders son `cae`, `cvae` y `caae`. La demo final ofrece fotos de TEST con pesos de semilla 42.
 - `predecir(base, encoder, d, clasificador, indice)` usa los pesos y las estadísticas de TRAIN guardados. Toma el argmax de los logits y devuelve un diccionario con cuatro campos. `original` y `reconstruccion` son arrays NumPy `float32` de forma `[64,64]` en `[0,1]`. `identidad_real` e `identidad_predicha` son cadenas del mapa de etiquetas. Una combinación o foto fuera del catálogo produce `ValueError`. Un artefacto faltante produce `FileNotFoundError`.
-- `app.py` define `mostrar_app(catalogo, predecir)`. En J2, pasar funciones de prueba. Al iniciar con `python -m streamlit run app.py`, importar las funciones reales desde `lab03/inferencia.py` y pasarlas a esa misma pantalla. Filtrar los selectores en orden de base, encoder, dimensión, clasificador y foto. Mostrar un mensaje si `modelos` está vacío y presentar los errores de inferencia en pantalla.
+- `lab03/app.py` define `mostrar_app(catalogo, predecir)`. En J2, pasar funciones de prueba. Al iniciar con `python -m streamlit run lab03/app.py` desde la raíz, importar las funciones reales desde `lab03/inferencia.py` y pasarlas a esa misma pantalla. Filtrar los selectores en orden de base, encoder, dimensión, clasificador y foto. Mostrar un mensaje si `modelos` está vacío y presentar los errores de inferencia en pantalla.
 
 Para J2, usar este catálogo de prueba y una respuesta con dos imágenes sintéticas de 64 × 64 y dos etiquetas de ejemplo.
 
