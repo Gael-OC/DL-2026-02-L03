@@ -92,6 +92,23 @@ Se reentrenaron 36 encoders y 72 clasificadores en CPU. Cada par CNN y FCN compa
 
 El índice `evidencia/INDICE.md` reúne los resultados por semilla, los resúmenes de reconocimiento y reconstrucción, la comparación pareada entre clasificadores y 50 figuras. Los resúmenes usan media y desviación estándar muestral.
 
+### Cotejo con la pauta del profesor
+
+| Diapositivas | Requisito | Verificación |
+|---|---|---|
+| 12–16 | Preparar las bases y compartir las particiones entre modelos | Regeneramos los datos desde los archivos originales con resultados idénticos. Olivetti quedó en 240/60/100 fotos y LFW en 1663/416/694 para TRAIN/VAL/TEST. Todas las identidades están en las tres particiones. Confirmamos que no hay índices compartidos ni imágenes idénticas entre particiones. |
+| 61–74 | Entrenar todas las combinaciones, seleccionar en VAL y evaluar en TEST | Se cotejaron los 240 trials con SQLite y se verificaron las 72 evaluaciones finales. Los CSV de G4 registran explícitamente la semilla y el mejor macro-F1 de VAL por trial. Las 54 podas ocurrieron en las épocas de control de la pauta. |
+| 75–76 | Entregar evidencia de calidad y costo y demostrar la inferencia | Hay métricas, matrices de confusión, error por píxel, PCA de TRAIN, reconstrucciones, tiempos, parámetros y registro del equipo. Una copia limpia del código cargó los 24 modelos de la semilla 42 con los datos y pesos preparados. La demo pasó la prueba de predicción y reconstrucción. |
+| 78 | Entregar PDF, código operativo en ZIP con README y video de 10 minutos | Quedan pendientes los tres entregables finales. |
+
+Para LFW se reprodujo la regla del Laboratorio 02 de Machine Learning. Se filtraron las identidades con al menos 20 fotos y se tomaron las 50 más frecuentes. En el corte hubo cinco identidades con 22 fotos para dos cupos. Se usó desempate alfabético. La guía anterior describe el filtro y el orden por frecuencia sin especificar una lista de identidades ni cómo resolver ese empate.
+
+### Diferencia de reconocimiento entre Olivetti y LFW
+
+Olivetti tiene 40 identidades con seis fotos de TRAIN por clase y retratos de captura relativamente controlada. LFW tiene 50 identidades con entre 14 y 317 fotos de TRAIN por clase. Su clase más frecuente concentra el 19,1 % de TRAIN y las fotos varían más en pose, iluminación, fondo y oclusiones. [Base de rostros de AT&T](https://www.cst.cam.ac.uk/research/dtg/attarchive/facedatabase.html) · [Descripción original de LFW](https://people.cs.umass.edu/~elm/papers/lfw.pdf)
+
+Con CVAE de 64 componentes y CNN 1D, LFW obtuvo 0,487 de macro-F1 y 58,4 % de acierto, frente a 0,888 y 90,0 % en Olivetti. En LFW, la tasa media de reconocimiento por identidad fue 36,8 % para las clases con hasta 17 fotos de TRAIN y 59,3 % para las de al menos 30, promediando las tres semillas. El patrón es consistente con un efecto del desbalance. La comparación entre bases combina diferencias de captura, distribución de fotos y número de identidades. [Resultados de TEST](docs/resultados-test.csv)
+
 ### Preparación de la entrega
 
 - Dejar los checkpoints, las particiones, el mapa de etiquetas y la normalización vinculados a cada corrida. Armar el ZIP con el código, el README, las dependencias y los artefactos que necesita la demo. Mantener fuera del ZIP las cachés, los entornos virtuales, las credenciales y los respaldos locales. Revisar el contenido del archivo y verificar la interfaz con ambas bases, ambos clasificadores y pesos guardados.

@@ -107,6 +107,7 @@ def search_classifier(directory, factory, kind, dimension, classes, codes, devic
     study.enqueue_trial(baseline_parameters(kind), user_attrs={"baseline": True})
 
     def objective(trial):
+        trial.set_user_attr("seed", SEED)
         params = suggest_parameters(trial, kind)
         model, result = fit_classifier(factory, kind, dimension, classes, codes, params, SEED, device, budget, trial)
         checkpoint = f"trial-{trial.number}.pt"
@@ -118,7 +119,7 @@ def search_classifier(directory, factory, kind, dimension, classes, codes, devic
     try:
         study.optimize(objective, n_trials=budget.trials, catch=(FloatingPointError,))
     finally:
-        export_trials(directory / "trials.csv", study.trials)
+        export_trials(directory / "trials.csv", study.trials, seed=SEED)
 
     trials = study.trials
     completed = [trial for trial in trials if trial.state == TrialState.COMPLETE]
@@ -139,15 +140,17 @@ def search_classifier(directory, factory, kind, dimension, classes, codes, devic
     return best
 
 
-def export_trials(path, trials):
+def export_trials(path, trials, *, seed):
     with atomic_output(path, "w", encoding="utf-8", newline="") as output:
         writer = csv.writer(output)
-        writer.writerow(("trial", "state", "baseline", "val_macro_f1", "best_epoch", "seconds", "checkpoint", "params"))
+        writer.writerow(("trial", "state", "baseline", "val_macro_f1", "best_epoch", "seconds",
+                         "checkpoint", "params", "seed", "best_val_macro_f1"))
         for trial in trials:
             attrs = trial.user_attrs
             writer.writerow((trial.number, trial.state.name, attrs.get("baseline", False), trial.value,
                              attrs.get("best_epoch"), attrs.get("seconds"), attrs.get("checkpoint"),
-                             json.dumps(trial.params, sort_keys=True)))
+                             json.dumps(trial.params, sort_keys=True), attrs.get("seed", seed),
+                             attrs.get("best_val_macro_f1")))
 
 
 def execute(args, budget, device):
