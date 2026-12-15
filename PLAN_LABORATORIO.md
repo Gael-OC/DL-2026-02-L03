@@ -14,12 +14,12 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 | G2. Implementar CAE, CVAE y CAAE | Gael | 12 dic. | Ninguna | Completada | Las tres familias pasaron las [pruebas sintéticas](lab03/test_autoencoders.py) de pérdidas, gradientes, formas de 32 y 64 y recarga de pesos. |
 | G3. Implementar el ejecutor | Gael | 12 dic. | Ninguna | Completada | El ejecutor pasó las [pruebas sintéticas](lab03/test_ejecutor.py) de entrenamiento, extracción, normalización con TRAIN, búsqueda Optuna y exportación con un clasificador de prueba. |
 | J1. Implementar CNN propia y FCN-1D | Johan | 11 dic. | Ninguna | Completada | Entregar la CNN propia y el adaptador a la FCN de tsai según la interfaz de la sección 2. Probar un paso de entrenamiento con lotes sintéticos de 32 y 64 componentes y justificar canales, kernels y parámetros. |
-| J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Pendiente | Entregar la interfaz Streamlit. Probar selectores, original, reconstrucción, identidad real y predicción con las respuestas de prueba de la sección 2. |
+| J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Completada | Interfaz Streamlit verificada con datos simulados en los modos normal, catálogo vacío y error de inferencia. |
 | I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Completada | Piloto del 13 dic. con 12 representaciones y 24 trials base completados en TRAIN y VAL. [Tiempos y métricas del piloto](docs/tiempos-piloto-i1.csv). |
-| G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Pendiente | Completar los 24 estudios. Registrar los 240 trials previstos, sus estados, la configuración ganadora y su checkpoint. |
-| I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Pendiente | Conectar el catálogo y la función de inferencia. Comprobar que la web reproduce la predicción del ejecutor con pesos del piloto. |
-| G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Pendiente | Congelar la selección, entrenar las configuraciones con 42, 123 y 2026 y verificar las 72 evaluaciones finales en TEST. |
-| G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Pendiente | Generar tablas, figuras y un índice que relacione cada resultado con su configuración y corrida. |
+| G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Completada | 24 estudios cerrados con 240 trials registrados. [Comparación del trial base y el ganador de cada estudio](docs/resultados-g4.csv). |
+| I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Completada | Paridad con el ejecutor verificada en las 24 combinaciones del piloto. La interfaz mostró la foto, la reconstrucción y la predicción en ambas bases con fotos de VAL. [Abrir la demo](README.md#abrir-la-demo-con-los-pesos-del-piloto). |
+| G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Completada | 72 evaluaciones en TEST con semillas 42, 123 y 2026. [Resultados agregados](docs/resultados-test.csv). |
+| G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Completada | Tablas, figuras e índice de corridas guardados en `.local/g5-2026-12-15.13SywH/evidencia/`. |
 | G7. Redactar el informe | Gael | 16–17 dic. | G6 | Pendiente | PDF en el formato del curso, cotejado con las tablas y figuras finales. |
 | G8. Grabar el video | Gael | 16–17 dic. | G6 e I2 | Pendiente | Video de 10 minutos con método, resultados y demostración. |
 | F1. Revisar la entrega | Ambos | 17 dic., 20:00 | G7, G8 e I2 | Pendiente | ZIP probado desde una carpeta limpia. Verificar que el código, el PDF y el video correspondan a los mismos resultados. |
@@ -28,7 +28,7 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 ## 2. Trabajo en paralelo
 
 - **Gael** trabaja en `lab03/pipeline` y mantiene los módulos de datos, autoencoders, entrenamiento, Optuna, evaluación e inferencia. Puede iniciar G1, G2 y G3 desde el primer día. G2 y G3 se comprueban primero con datos de prueba.
-- **Johan** implementa los clasificadores en `lab03/clasificadores.py` desde `lab03/clasificadores` y la interfaz en `app.py` desde `lab03/demo`. Puede iniciar J1 y J2 desde el primer día. Para J1 usa códigos sintéticos y para J2 usa funciones de prueba con los formatos definidos abajo.
+- **Johan** implementa los clasificadores en `lab03/clasificadores.py` desde `lab03/clasificadores` y la interfaz en `lab03/app.py` desde `lab03/demo`. Puede iniciar J1 y J2 desde el primer día. Para J1 usa códigos sintéticos y para J2 usa funciones de prueba con los formatos definidos abajo.
 - El 12 se unen datos, autoencoders, ejecutor y clasificadores. La web se integra en I2 cuando estén listos J2 e I1.
 - Si J1 se atrasa, Gael puede seguir validando el ejecutor con el clasificador de prueba. El piloto real y Optuna dependen de los modelos de J1. Si J2 se atrasa, las corridas pueden avanzar y la integración web se retoma al cerrar esa ficha.
 
@@ -51,7 +51,7 @@ En J1, usar `B=4`, `C=5` y ambas dimensiones para comprobar la forma de los logi
 
 - `lab03/inferencia.py` exporta `catalogo()`. Devuelve un diccionario cuya clave `modelos` contiene una lista de combinaciones disponibles con los campos `base`, `encoder`, `d` y `clasificador`. La clave `fotos` mapea cada base a una lista de índices enteros del conjunto preparado. Las bases son `olivetti` y `lfw`. Los encoders son `cae`, `cvae` y `caae`. La demo final ofrece fotos de TEST con pesos de semilla 42.
 - `predecir(base, encoder, d, clasificador, indice)` usa los pesos y las estadísticas de TRAIN guardados. Toma el argmax de los logits y devuelve un diccionario con cuatro campos. `original` y `reconstruccion` son arrays NumPy `float32` de forma `[64,64]` en `[0,1]`. `identidad_real` e `identidad_predicha` son cadenas del mapa de etiquetas. Una combinación o foto fuera del catálogo produce `ValueError`. Un artefacto faltante produce `FileNotFoundError`.
-- `app.py` define `mostrar_app(catalogo, predecir)`. En J2, pasar funciones de prueba. Al iniciar con `python -m streamlit run app.py`, importar las funciones reales desde `lab03/inferencia.py` y pasarlas a esa misma pantalla. Filtrar los selectores en orden de base, encoder, dimensión, clasificador y foto. Mostrar un mensaje si `modelos` está vacío y presentar los errores de inferencia en pantalla.
+- `lab03/app.py` define `mostrar_app(catalogo, predecir)`. En J2, pasar funciones de prueba. Al iniciar con `python -m streamlit run lab03/app.py` desde la raíz, importar las funciones reales desde `lab03/inferencia.py` y pasarlas a esa misma pantalla. Filtrar los selectores en orden de base, encoder, dimensión, clasificador y foto. Mostrar un mensaje si `modelos` está vacío y presentar los errores de inferencia en pantalla.
 
 Para J2, usar este catálogo de prueba y una respuesta con dos imágenes sintéticas de 64 × 64 y dos etiquetas de ejemplo.
 
@@ -82,7 +82,34 @@ La prueba usó un MacBook Air con CPU Apple M2, 24 GB de memoria, macOS 27.2.1 y
 
 Los tiempos de ajuste incluyen la validación de cada época. Al extrapolarlos a 30 épocas por encoder y 10 trials de hasta 50 épocas por estudio, el tiempo de cómputo estimado para G4 es de unos 34 minutos antes de añadir la inicialización y la escritura de artefactos. [Mediciones por combinación](docs/tiempos-piloto-i1.csv).
 
-- Guardar por base las métricas de macro-F1 y accuracy con media y desviación entre semillas, además de matrices de confusión, MSE por píxel, curvas, originales frente a reconstrucciones, parámetros y tiempos. Generar una proyección 2D exploratoria sobre códigos TRAIN.
-- Preparar una tabla con la configuración base, la ganadora, su diferencia de macro-F1 en VAL y los trials completados, podados y fallidos. Preparar la comparación pareada CNN frente a FCN sobre las mismas fotos por semilla.
+### Búsqueda G4 · 14 de diciembre de 2026
+
+La corrida con semilla 42 terminó con 186 trials completados, 54 podados y 0 fallidos. Se ejecutó en CPU con dos procesos de dos hilos y tomó 19 min 33 s de cómputo medido. Se recargaron los 24 checkpoints ganadores y se reprodujeron sus métricas de VAL. Las rutas de la tabla son relativas a `.local/g4-2026-12-14.KTUrNr/`, donde quedaron las bases de Optuna, los checkpoints y los códigos normalizados de TRAIN y VAL con etiquetas e índices. La evaluación final usa las [configuraciones ganadoras de G4](docs/configuraciones-g4.json).
+
+### Evaluación final G5 y evidencia G6 · 15 de diciembre de 2026
+
+Se reentrenaron 36 encoders y 72 clasificadores en CPU. Cada par CNN y FCN compartió el encoder y las fotos de TEST de su corrida. La selección se congeló antes de evaluar y cada red conservó el mejor checkpoint de VAL. La corrida tomó 24 min 48 s con tres procesos de dos hilos.
+
+El índice `evidencia/INDICE.md` reúne los resultados por semilla, los resúmenes de reconocimiento y reconstrucción, la comparación pareada entre clasificadores y 50 figuras. Los resúmenes usan media y desviación estándar muestral.
+
+### Cotejo con la pauta del profesor
+
+| Diapositivas | Requisito | Verificación |
+|---|---|---|
+| 12–16 | Preparar las bases y compartir las particiones entre modelos | Regeneramos los datos desde los archivos originales con resultados idénticos. Olivetti quedó en 240/60/100 fotos y LFW en 1663/416/694 para TRAIN/VAL/TEST. Todas las identidades están en las tres particiones. Confirmamos que no hay índices compartidos ni imágenes idénticas entre particiones. |
+| 61–74 | Entrenar todas las combinaciones, seleccionar en VAL y evaluar en TEST | Se cotejaron los 240 trials con SQLite y se verificaron las 72 evaluaciones finales. Los CSV de G4 registran explícitamente la semilla y el mejor macro-F1 de VAL por trial. Las 54 podas ocurrieron en las épocas de control de la pauta. |
+| 75–76 | Entregar evidencia de calidad y costo y demostrar la inferencia | Hay métricas, matrices de confusión, error por píxel, PCA de TRAIN, reconstrucciones, tiempos, parámetros y registro del equipo. Una copia limpia del código cargó los 24 modelos de la semilla 42 con los datos y pesos preparados. La demo pasó la prueba de predicción y reconstrucción. |
+| 78 | Entregar PDF, código operativo en ZIP con README y video de 10 minutos | Quedan pendientes los tres entregables finales. |
+
+Para LFW se reprodujo la regla del Laboratorio 02 de Machine Learning. Se filtraron las identidades con al menos 20 fotos y se tomaron las 50 más frecuentes. En el corte hubo cinco identidades con 22 fotos para dos cupos. Se usó desempate alfabético. La guía anterior describe el filtro y el orden por frecuencia sin especificar una lista de identidades ni cómo resolver ese empate.
+
+### Diferencia de reconocimiento entre Olivetti y LFW
+
+Olivetti tiene 40 identidades con seis fotos de TRAIN por clase y retratos de captura relativamente controlada. LFW tiene 50 identidades con entre 14 y 317 fotos de TRAIN por clase. Su clase más frecuente concentra el 19,1 % de TRAIN y las fotos varían más en pose, iluminación, fondo y oclusiones. [Base de rostros de AT&T](https://www.cst.cam.ac.uk/research/dtg/attarchive/facedatabase.html) · [Descripción original de LFW](https://people.cs.umass.edu/~elm/papers/lfw.pdf)
+
+Con CVAE de 64 componentes y CNN 1D, LFW obtuvo 0,487 de macro-F1 y 58,4 % de acierto, frente a 0,888 y 90,0 % en Olivetti. En LFW, la tasa media de reconocimiento por identidad fue 36,8 % para las clases con hasta 17 fotos de TRAIN y 59,3 % para las de al menos 30, promediando las tres semillas. El patrón es consistente con un efecto del desbalance. La comparación entre bases combina diferencias de captura, distribución de fotos y número de identidades. [Resultados de TEST](docs/resultados-test.csv)
+
+### Preparación de la entrega
+
 - Dejar los checkpoints, las particiones, el mapa de etiquetas y la normalización vinculados a cada corrida. Armar el ZIP con el código, el README, las dependencias y los artefactos que necesita la demo. Mantener fuera del ZIP las cachés, los entornos virtuales, las credenciales y los respaldos locales. Revisar el contenido del archivo y verificar la interfaz con ambas bases, ambos clasificadores y pesos guardados.
 - Con los resultados cerrados, Gael redacta el informe y graba el video. En la revisión conjunta del 17, comparar las cifras del PDF y del video con las tablas y probar la demo desde el ZIP.

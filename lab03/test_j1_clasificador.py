@@ -1,4 +1,4 @@
-# este archivo es de prueba y no es necesario, ejecutar desde la carpeta lab03/
+# este archivo es de prueba y no es necesario en el ZIP final, ejecutar desde la carpeta lab03/
 import torch
 import torch.nn as nn
 from clasificadores import crear_clasificador

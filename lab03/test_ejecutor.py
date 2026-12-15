@@ -53,4 +53,10 @@ class EjecutorTests(unittest.TestCase):
                     self.assertEqual(best["val_macro_f1"], winner.value)
                     self.assertTrue((study_dir / best["checkpoint"]).is_file())
                     with (study_dir / "trials.csv").open(newline="") as file:
-                        self.assertEqual([row["state"] for row in csv.DictReader(file)], ["COMPLETE", "COMPLETE"])
+                        rows = list(csv.DictReader(file))
+                    self.assertEqual([row["state"] for row in rows], ["COMPLETE", "COMPLETE"])
+                    for row, trial in zip(rows, study.trials):
+                        self.assertEqual(trial.user_attrs["seed"], SEED)
+                        self.assertEqual(int(row["seed"]), SEED)
+                        self.assertEqual(int(row["best_epoch"]), trial.user_attrs["best_epoch"])
+                        self.assertEqual(float(row["best_val_macro_f1"]), trial.value)

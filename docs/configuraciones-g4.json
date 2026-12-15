@@ -1,0 +1,866 @@
+[
+  {
+    "base": "lfw",
+    "encoder": "caae",
+    "d": 32,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 29,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 7,
+    "params": {
+      "lr": 0.0023801945499831558,
+      "weight_decay": 9.551211176553267e-06,
+      "batch_size": 32,
+      "width": 32,
+      "kernel": 5,
+      "dropout": 0.2
+    },
+    "best_epoch": 12,
+    "val_macro_f1": 0.40745476619470433,
+    "checkpoint": "lfw-caae-d32/cnn1d/trial-7.pt",
+    "baseline_val_macro_f1": 0.3688939347444119,
+    "counts": {
+      "COMPLETE": 8,
+      "PRUNED": 2,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "caae",
+    "d": 32,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 29,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 7,
+    "params": {
+      "lr": 0.002043093458919159,
+      "weight_decay": 3.9355398905015186e-05,
+      "batch_size": 32,
+      "width": 32
+    },
+    "best_epoch": 49,
+    "val_macro_f1": 0.155442370606135,
+    "checkpoint": "lfw-caae-d32/fcn1d/trial-7.pt",
+    "baseline_val_macro_f1": 0.06172089202507159,
+    "counts": {
+      "COMPLETE": 8,
+      "PRUNED": 2,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "caae",
+    "d": 64,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 8,
+    "params": {
+      "lr": 0.001455893427075709,
+      "weight_decay": 9.024411356634303e-05,
+      "batch_size": 16,
+      "width": 16,
+      "kernel": 5,
+      "dropout": 0.0
+    },
+    "best_epoch": 9,
+    "val_macro_f1": 0.45391645861187974,
+    "checkpoint": "lfw-caae-d64/cnn1d/trial-8.pt",
+    "baseline_val_macro_f1": 0.4269243476592323,
+    "counts": {
+      "COMPLETE": 8,
+      "PRUNED": 2,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "caae",
+    "d": 64,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 9,
+    "params": {
+      "lr": 0.002870123801628183,
+      "weight_decay": 2.6024928028607845e-05,
+      "batch_size": 16,
+      "width": 32
+    },
+    "best_epoch": 31,
+    "val_macro_f1": 0.1170688653582605,
+    "checkpoint": "lfw-caae-d64/fcn1d/trial-9.pt",
+    "baseline_val_macro_f1": 0.008119329282450011,
+    "counts": {
+      "COMPLETE": 8,
+      "PRUNED": 2,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cae",
+    "d": 32,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 3,
+    "params": {
+      "lr": 0.0016137790345479937,
+      "weight_decay": 1.0248998401962086e-05,
+      "batch_size": 32,
+      "width": 16,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "best_epoch": 7,
+    "val_macro_f1": 0.3875127597527696,
+    "checkpoint": "lfw-cae-d32/cnn1d/trial-3.pt",
+    "baseline_val_macro_f1": 0.3872753924407548,
+    "counts": {
+      "COMPLETE": 7,
+      "PRUNED": 3,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cae",
+    "d": 32,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 7,
+    "params": {
+      "lr": 0.0024950292438859502,
+      "weight_decay": 1.3549853367563292e-06,
+      "batch_size": 16,
+      "width": 32
+    },
+    "best_epoch": 42,
+    "val_macro_f1": 0.20180105599186784,
+    "checkpoint": "lfw-cae-d32/fcn1d/trial-7.pt",
+    "baseline_val_macro_f1": 0.010909090909090908,
+    "counts": {
+      "COMPLETE": 9,
+      "PRUNED": 1,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cae",
+    "d": 64,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 28,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 6,
+    "params": {
+      "lr": 0.0008184218036257141,
+      "weight_decay": 0.0005150587523003037,
+      "batch_size": 32,
+      "width": 32,
+      "kernel": 3,
+      "dropout": 0.4
+    },
+    "best_epoch": 23,
+    "val_macro_f1": 0.48534986637634137,
+    "checkpoint": "lfw-cae-d64/cnn1d/trial-6.pt",
+    "baseline_val_macro_f1": 0.4628189777247733,
+    "counts": {
+      "COMPLETE": 10,
+      "PRUNED": 0,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cae",
+    "d": 64,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 28,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 9,
+    "params": {
+      "lr": 0.0028701515245146206,
+      "weight_decay": 3.323721015794782e-05,
+      "batch_size": 16,
+      "width": 16
+    },
+    "best_epoch": 46,
+    "val_macro_f1": 0.09552796755347621,
+    "checkpoint": "lfw-cae-d64/fcn1d/trial-9.pt",
+    "baseline_val_macro_f1": 0.048358653717290194,
+    "counts": {
+      "COMPLETE": 9,
+      "PRUNED": 1,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cvae",
+    "d": 32,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 29,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 9,
+    "params": {
+      "lr": 0.001864659414441962,
+      "weight_decay": 6.340126855694744e-06,
+      "batch_size": 32,
+      "width": 32,
+      "kernel": 5,
+      "dropout": 0.4
+    },
+    "best_epoch": 6,
+    "val_macro_f1": 0.473814570930111,
+    "checkpoint": "lfw-cvae-d32/cnn1d/trial-9.pt",
+    "baseline_val_macro_f1": 0.4646629089767514,
+    "counts": {
+      "COMPLETE": 9,
+      "PRUNED": 1,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cvae",
+    "d": 32,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 29,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 7,
+    "params": {
+      "lr": 0.0021220989036643202,
+      "weight_decay": 3.7088426298051047e-06,
+      "batch_size": 32,
+      "width": 32
+    },
+    "best_epoch": 42,
+    "val_macro_f1": 0.15283428082783443,
+    "checkpoint": "lfw-cvae-d32/fcn1d/trial-7.pt",
+    "baseline_val_macro_f1": 0.007876057876057876,
+    "counts": {
+      "COMPLETE": 8,
+      "PRUNED": 2,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cvae",
+    "d": 64,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 29,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 7,
+    "params": {
+      "lr": 0.0007764766954865759,
+      "weight_decay": 1.142080504529518e-05,
+      "batch_size": 32,
+      "width": 32,
+      "kernel": 5,
+      "dropout": 0.4
+    },
+    "best_epoch": 28,
+    "val_macro_f1": 0.5283630322231432,
+    "checkpoint": "lfw-cvae-d64/cnn1d/trial-7.pt",
+    "baseline_val_macro_f1": 0.510331088036912,
+    "counts": {
+      "COMPLETE": 9,
+      "PRUNED": 1,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "lfw",
+    "encoder": "cvae",
+    "d": 64,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 29,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 7,
+    "params": {
+      "lr": 0.0024950292438859502,
+      "weight_decay": 1.3549853367563292e-06,
+      "batch_size": 16,
+      "width": 32
+    },
+    "best_epoch": 41,
+    "val_macro_f1": 0.09887055102073526,
+    "checkpoint": "lfw-cvae-d64/fcn1d/trial-7.pt",
+    "baseline_val_macro_f1": 0.008705353126405756,
+    "counts": {
+      "COMPLETE": 9,
+      "PRUNED": 1,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "caae",
+    "d": 32,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 8,
+    "params": {
+      "lr": 0.0007674517137693903,
+      "weight_decay": 3.0691419345023205e-05,
+      "batch_size": 32,
+      "width": 32,
+      "kernel": 3,
+      "dropout": 0.0
+    },
+    "best_epoch": 8,
+    "val_macro_f1": 0.9075,
+    "checkpoint": "olivetti-caae-d32/cnn1d/trial-8.pt",
+    "baseline_val_macro_f1": 0.8733333333333334,
+    "counts": {
+      "COMPLETE": 7,
+      "PRUNED": 3,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "caae",
+    "d": 32,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 8,
+    "params": {
+      "lr": 0.0028462519026249515,
+      "weight_decay": 3.052776571356985e-05,
+      "batch_size": 32,
+      "width": 32
+    },
+    "best_epoch": 26,
+    "val_macro_f1": 0.6866666666666668,
+    "checkpoint": "olivetti-caae-d32/fcn1d/trial-8.pt",
+    "baseline_val_macro_f1": 0.3738888888888888,
+    "counts": {
+      "COMPLETE": 6,
+      "PRUNED": 4,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "caae",
+    "d": 64,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 9,
+    "params": {
+      "lr": 0.0005140843499677769,
+      "weight_decay": 1.0549132832041377e-05,
+      "batch_size": 16,
+      "width": 32,
+      "kernel": 5,
+      "dropout": 0.0
+    },
+    "best_epoch": 12,
+    "val_macro_f1": 0.8941666666666667,
+    "checkpoint": "olivetti-caae-d64/cnn1d/trial-9.pt",
+    "baseline_val_macro_f1": 0.8674999999999999,
+    "counts": {
+      "COMPLETE": 7,
+      "PRUNED": 3,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "caae",
+    "d": 64,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 6,
+    "params": {
+      "lr": 0.0010599570672173346,
+      "weight_decay": 2.380449190659744e-06,
+      "batch_size": 16,
+      "width": 32
+    },
+    "best_epoch": 36,
+    "val_macro_f1": 0.5845833333333333,
+    "checkpoint": "olivetti-caae-d64/fcn1d/trial-6.pt",
+    "baseline_val_macro_f1": 0.02924448217317487,
+    "counts": {
+      "COMPLETE": 7,
+      "PRUNED": 3,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cae",
+    "d": 32,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 5,
+    "params": {
+      "lr": 0.0029230751814032156,
+      "weight_decay": 0.00090192914842465,
+      "batch_size": 16,
+      "width": 32,
+      "kernel": 5,
+      "dropout": 0.4
+    },
+    "best_epoch": 9,
+    "val_macro_f1": 0.9033333333333331,
+    "checkpoint": "olivetti-cae-d32/cnn1d/trial-5.pt",
+    "baseline_val_macro_f1": 0.8649999999999999,
+    "counts": {
+      "COMPLETE": 9,
+      "PRUNED": 1,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cae",
+    "d": 32,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 9,
+    "params": {
+      "lr": 0.0018682853092561785,
+      "weight_decay": 1.2632509442908732e-05,
+      "batch_size": 16,
+      "width": 32
+    },
+    "best_epoch": 47,
+    "val_macro_f1": 0.8099999999999999,
+    "checkpoint": "olivetti-cae-d32/fcn1d/trial-9.pt",
+    "baseline_val_macro_f1": 0.23130952380952383,
+    "counts": {
+      "COMPLETE": 8,
+      "PRUNED": 2,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cae",
+    "d": 64,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 3,
+    "params": {
+      "lr": 0.0017055139844144975,
+      "weight_decay": 1.0749992631159017e-05,
+      "batch_size": 16,
+      "width": 32,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "best_epoch": 6,
+    "val_macro_f1": 0.8941666666666667,
+    "checkpoint": "olivetti-cae-d64/cnn1d/trial-3.pt",
+    "baseline_val_macro_f1": 0.8599999999999998,
+    "counts": {
+      "COMPLETE": 6,
+      "PRUNED": 4,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cae",
+    "d": 64,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 8,
+    "params": {
+      "lr": 0.0028462519026249515,
+      "weight_decay": 3.052776571356985e-05,
+      "batch_size": 32,
+      "width": 32
+    },
+    "best_epoch": 26,
+    "val_macro_f1": 0.530952380952381,
+    "checkpoint": "olivetti-cae-d64/fcn1d/trial-8.pt",
+    "baseline_val_macro_f1": 0.19761904761904764,
+    "counts": {
+      "COMPLETE": 6,
+      "PRUNED": 4,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cvae",
+    "d": 32,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 3,
+    "params": {
+      "lr": 0.0017055139844144975,
+      "weight_decay": 1.0749992631159017e-05,
+      "batch_size": 16,
+      "width": 32,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "best_epoch": 9,
+    "val_macro_f1": 0.8766666666666666,
+    "checkpoint": "olivetti-cvae-d32/cnn1d/trial-3.pt",
+    "baseline_val_macro_f1": 0.8383333333333333,
+    "counts": {
+      "COMPLETE": 7,
+      "PRUNED": 3,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cvae",
+    "d": 32,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 6,
+    "params": {
+      "lr": 0.0028847625976603465,
+      "weight_decay": 1.9194719155559447e-05,
+      "batch_size": 32,
+      "width": 32
+    },
+    "best_epoch": 50,
+    "val_macro_f1": 0.7741666666666667,
+    "checkpoint": "olivetti-cvae-d32/fcn1d/trial-6.pt",
+    "baseline_val_macro_f1": 0.2967099567099567,
+    "counts": {
+      "COMPLETE": 8,
+      "PRUNED": 2,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cvae",
+    "d": 64,
+    "clasificador": "cnn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 3,
+    "params": {
+      "lr": 0.0017055139844144975,
+      "weight_decay": 1.0749992631159017e-05,
+      "batch_size": 16,
+      "width": 32,
+      "kernel": 3,
+      "dropout": 0.2
+    },
+    "best_epoch": 6,
+    "val_macro_f1": 0.8975,
+    "checkpoint": "olivetti-cvae-d64/cnn1d/trial-3.pt",
+    "baseline_val_macro_f1": 0.8649999999999999,
+    "counts": {
+      "COMPLETE": 6,
+      "PRUNED": 4,
+      "FAIL": 0
+    }
+  },
+  {
+    "base": "olivetti",
+    "encoder": "cvae",
+    "d": 64,
+    "clasificador": "fcn1d",
+    "encoder_best_epoch": 30,
+    "seed_g4": 42,
+    "encoder_budget": {
+      "encoder_epochs": 30,
+      "classifier_epochs": 50,
+      "trials": 10,
+      "patience": 10,
+      "encoder_batch": 32,
+      "encoder_lr": 0.001,
+      "beta": 0.1,
+      "adversarial_weight": 0.1,
+      "adversarial_lr": 0.0001
+    },
+    "trial": 7,
+    "params": {
+      "lr": 0.002043093458919159,
+      "weight_decay": 3.9355398905015186e-05,
+      "batch_size": 32,
+      "width": 32
+    },
+    "best_epoch": 43,
+    "val_macro_f1": 0.5552777777777778,
+    "checkpoint": "olivetti-cvae-d64/fcn1d/trial-7.pt",
+    "baseline_val_macro_f1": 0.21447802197802196,
+    "counts": {
+      "COMPLETE": 7,
+      "PRUNED": 3,
+      "FAIL": 0
+    }
+  }
+]
