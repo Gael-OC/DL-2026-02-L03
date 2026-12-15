@@ -1,6 +1,8 @@
-# app.py
+# lab03/app.py
 from __future__ import annotations
 
+from pathlib import Path
+import sys
 from typing import Any, Callable
 import numpy as np
 import streamlit as st
@@ -8,6 +10,9 @@ import streamlit as st
 CatalogoFn = Callable[[], dict[str, Any]]
 PredecirFn = Callable[[str, str, int, str, int], dict[str, Any]]
 
+RAIZ = Path(__file__).resolve().parent.parent
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
 
 def _validar_imagen_64x64(arr: Any, nombre: str) -> np.ndarray:
     img = np.asarray(arr, dtype=np.float32)
@@ -133,7 +138,7 @@ def mostrar_app(catalogo: CatalogoFn, predecir: PredecirFn) -> None:
 
 
 def _cargar_funciones_reales() -> tuple[CatalogoFn, PredecirFn]:
-    from inferencia import catalogo, predecir  # type: ignore
+    from lab03.inferencia import catalogo, predecir  # type: ignore
 
     return catalogo, predecir
 

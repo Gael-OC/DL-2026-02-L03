@@ -3,25 +3,30 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 from typing import Any
 
 import numpy as np
 import torch
 
-from autoencoders import DIMENSIONS, ENCODERS, create_autoencoder
-from clasificadores import crear_clasificador
+RAIZ = Path(__file__).resolve().parent.parent
+RAIZ = Path(__file__).resolve().parent.parent
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+
+from lab03.autoencoders import DIMENSIONS, ENCODERS, create_autoencoder
+from lab03.clasificadores import crear_clasificador
 
 BASES = ("olivetti", "lfw")
 CLASSIFIERS = ("cnn1d", "fcn1d")
 
-
 def _data_dir() -> Path:
-    return Path("data")
+    return RAIZ / "data"
 
 
 def _runs_dir() -> Path:
     # Ajusta aquí la ruta donde descomprimiste piloto-i1-2026-12-13.tar.gz (o las corridas de semilla 42)
-    return Path(".local/piloto-i1-2026-12-13")
+    return RAIZ / ".local/piloto-i1-2026-12-13"
 
 
 def _load_dataset(base: str) -> dict[str, np.ndarray]:
