@@ -8,8 +8,8 @@ from typing import Any
 import numpy as np
 import torch
 
-from .autoencoders import DIMENSIONS, ENCODERS, create_autoencoder
-from .clasificadores import crear_clasificador
+from autoencoders import DIMENSIONS, ENCODERS, create_autoencoder
+from clasificadores import crear_clasificador
 
 BASES = ("olivetti", "lfw")
 CLASSIFIERS = ("cnn1d", "fcn1d")
