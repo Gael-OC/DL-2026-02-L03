@@ -181,6 +181,8 @@ def execute(args, budget, device):
     with atomic_output(output / "normalizacion.npz", "wb") as file:
         np.savez_compressed(file, mean=mean, std=std, train=data["train"], val=data["val"])
     codes = {"train": train_norm, "val": val_norm, "y_train": train[1], "y_val": val[1]}
+    with atomic_output(output / "codigos-desarrollo.npz", "wb") as file:
+        np.savez_compressed(file, **codes, idx_train=data["train"], idx_val=data["val"])
     results = {
         kind: search_classifier(output / kind, factory, kind, args.dimension, len(classes), codes, device, budget)
         for kind in dict.fromkeys(classifiers)

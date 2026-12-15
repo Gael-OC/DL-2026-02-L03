@@ -18,8 +18,8 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 | I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Completada | Piloto del 13 dic. con 12 representaciones y 24 trials base completados en TRAIN y VAL. [Tiempos y métricas del piloto](docs/tiempos-piloto-i1.csv). |
 | G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Completada | 24 estudios cerrados con 240 trials registrados. [Comparación del trial base y el ganador de cada estudio](docs/resultados-g4.csv). |
 | I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Completada | Paridad con el ejecutor verificada en las 24 combinaciones del piloto. La interfaz mostró la foto, la reconstrucción y la predicción en ambas bases con fotos de VAL. [Abrir la demo](README.md#abrir-la-demo-con-los-pesos-del-piloto). |
-| G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Pendiente | Congelar la selección, entrenar las configuraciones con 42, 123 y 2026 y verificar las 72 evaluaciones finales en TEST. |
-| G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Pendiente | Generar tablas, figuras y un índice que relacione cada resultado con su configuración y corrida. |
+| G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Completada | 72 evaluaciones en TEST con semillas 42, 123 y 2026. [Resultados agregados](docs/resultados-test.csv). |
+| G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Completada | Tablas, figuras e índice de corridas guardados en `.local/g5-2026-12-15.13SywH/evidencia/`. |
 | G7. Redactar el informe | Gael | 16–17 dic. | G6 | Pendiente | PDF en el formato del curso, cotejado con las tablas y figuras finales. |
 | G8. Grabar el video | Gael | 16–17 dic. | G6 e I2 | Pendiente | Video de 10 minutos con método, resultados y demostración. |
 | F1. Revisar la entrega | Ambos | 17 dic., 20:00 | G7, G8 e I2 | Pendiente | ZIP probado desde una carpeta limpia. Verificar que el código, el PDF y el video correspondan a los mismos resultados. |
@@ -84,11 +84,15 @@ Los tiempos de ajuste incluyen la validación de cada época. Al extrapolarlos a
 
 ### Búsqueda G4 · 14 de diciembre de 2026
 
-La corrida con semilla 42 terminó con 186 trials completados, 54 podados y 0 fallidos. Se ejecutó en CPU con dos procesos de dos hilos y tomó 19 min 33 s de cómputo medido. Se recargaron los 24 checkpoints ganadores y se reprodujeron sus métricas de VAL. Las rutas de la tabla son relativas a `.local/g4-2026-12-14.KTUrNr/`, donde se guardaron las bases de Optuna, los checkpoints, los parámetros ganadores y el entorno de ejecución.
+La corrida con semilla 42 terminó con 186 trials completados, 54 podados y 0 fallidos. Se ejecutó en CPU con dos procesos de dos hilos y tomó 19 min 33 s de cómputo medido. Se recargaron los 24 checkpoints ganadores y se reprodujeron sus métricas de VAL. Las rutas de la tabla son relativas a `.local/g4-2026-12-14.KTUrNr/`, donde quedaron las bases de Optuna, los checkpoints y los códigos normalizados de TRAIN y VAL con etiquetas e índices. La evaluación final usa las [configuraciones ganadoras de G4](docs/configuraciones-g4.json).
 
-### Evidencia de la evaluación final
+### Evaluación final G5 y evidencia G6 · 15 de diciembre de 2026
 
-- Guardar por base las métricas de macro-F1 y accuracy con media y desviación entre semillas, además de matrices de confusión, MSE por píxel, curvas, originales frente a reconstrucciones, parámetros y tiempos. Generar una proyección 2D exploratoria sobre códigos TRAIN.
-- Preparar una tabla con la configuración base, la ganadora, su diferencia de macro-F1 en VAL y los trials completados, podados y fallidos. Preparar la comparación pareada CNN frente a FCN sobre las mismas fotos por semilla.
+Se reentrenaron 36 encoders y 72 clasificadores en CPU. Cada par CNN y FCN compartió el encoder y las fotos de TEST de su corrida. La selección se congeló antes de evaluar y cada red conservó el mejor checkpoint de VAL. La corrida tomó 24 min 48 s con tres procesos de dos hilos.
+
+El índice `evidencia/INDICE.md` reúne los resultados por semilla, los resúmenes de reconocimiento y reconstrucción, la comparación pareada entre clasificadores y 50 figuras. Los resúmenes usan media y desviación estándar muestral.
+
+### Preparación de la entrega
+
 - Dejar los checkpoints, las particiones, el mapa de etiquetas y la normalización vinculados a cada corrida. Armar el ZIP con el código, el README, las dependencias y los artefactos que necesita la demo. Mantener fuera del ZIP las cachés, los entornos virtuales, las credenciales y los respaldos locales. Revisar el contenido del archivo y verificar la interfaz con ambas bases, ambos clasificadores y pesos guardados.
 - Con los resultados cerrados, Gael redacta el informe y graba el video. En la revisión conjunta del 17, comparar las cifras del PDF y del video con las tablas y probar la demo desde el ZIP.

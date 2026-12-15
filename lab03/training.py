@@ -171,7 +171,7 @@ def classifier_logits(model, codes, classes):
 
 
 @torch.inference_mode()
-def classifier_metrics(model, loader, classes, device):
+def classifier_predictions(model, loader, classes, device):
     model.eval()
     predictions, real = [], []
     for codes, labels in loader:
@@ -180,10 +180,15 @@ def classifier_metrics(model, loader, classes, device):
             raise FloatingPointError("El clasificador produjo logits no finitos.")
         predictions.append(logits.argmax(1).cpu())
         real.append(labels)
-    return metrics(torch.cat(real).numpy(), torch.cat(predictions).numpy(), classes)
+    return torch.cat(real).numpy(), torch.cat(predictions).numpy()
 
 
-def fit_classifier(factory, kind, dimension, classes, codes, params, seed, device, budget, trial):
+def classifier_metrics(model, loader, classes, device):
+    real, predictions = classifier_predictions(model, loader, classes, device)
+    return metrics(real, predictions, classes)
+
+
+def fit_classifier(factory, kind, dimension, classes, codes, params, seed, device, budget, trial=None):
     seed_everything(seed)
     model_params = {name: params[name] for name in ("width", "kernel", "dropout") if name in params}
     model = factory(kind, dimension, classes, model_params).to(device)
@@ -210,14 +215,15 @@ def fit_classifier(factory, kind, dimension, classes, codes, params, seed, devic
                         "val_macro_f1": score, "val_accuracy": val_metrics["accuracy"]})
         if score > best_score:
             best_score, best_epoch, best_state = score, epoch, cpu_state(model)
-        trial.set_user_attr("best_epoch", best_epoch)
-        trial.set_user_attr("best_val_macro_f1", best_score)
-        trial.set_user_attr("seconds", perf_counter() - started)
-        trial.report(score, step=epoch)
-        if trial.should_prune():
-            from optuna import TrialPruned
+        if trial is not None:
+            trial.set_user_attr("best_epoch", best_epoch)
+            trial.set_user_attr("best_val_macro_f1", best_score)
+            trial.set_user_attr("seconds", perf_counter() - started)
+            trial.report(score, step=epoch)
+            if trial.should_prune():
+                from optuna import TrialPruned
 
-            raise TrialPruned()
+                raise TrialPruned()
         if epoch - best_epoch >= budget.patience:
             break
     model.load_state_dict(best_state)

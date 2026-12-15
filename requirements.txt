@@ -6,3 +6,4 @@ torch
 optuna
 tsai
 streamlit
+matplotlib

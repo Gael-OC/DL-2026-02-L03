@@ -93,6 +93,18 @@ Con ambas bases preparadas, ejecuta las 12 representaciones en una carpeta nueva
 )
 ```
 
+## Evaluar las configuraciones ganadoras y generar la evidencia (G5 y G6)
+
+Desde la raíz, con ambas bases preparadas, pasa la selección de G4 al evaluador. Cada semilla conserva el mejor checkpoint de VAL y se evalúa en TEST. La carpeta de salida permite retomar las representaciones que falten con la misma selección y el mismo entorno.
+
+```sh
+salida=.local/evaluacion-final
+python -m lab03.evaluacion --seleccion docs/configuraciones-g4.json --salida "$salida"
+python -m lab03.evidencia --corrida "$salida"
+```
+
+El índice `evidencia/INDICE.md` enlaza las tablas, las figuras y el detalle de cada corrida. Para usar la demo con los pesos finales, ejecuta `LAB03_RESULTADOS="$salida/semilla-42" LAB03_PARTICION=test python -m streamlit run lab03/app.py`. [Prueba de paridad de la demo](docs/app-I2.md).
+
 ## Salida de las pruebas de J1
 
 ```text
