@@ -21,7 +21,7 @@ python -m pip install -r requirements.txt
 python -m lab03.data
 ```
 
-El comando usa los cargadores de scikit-learn. Para preparar las bases sin conexión con los archivos originales, ejecuta `python -m lab03.data --archivo-olivetti olivettifaces.mat --archivo-lfw lfw-funneled.tgz`.
+El comando usa los cargadores de scikit-learn. Si quieres preparar las bases sin conexión con los archivos originales, ejecuta `python -m lab03.data --archivo-olivetti olivettifaces.mat --archivo-lfw lfw-funneled.tgz`.
 
 Los JSON de `data/` registran los conteos por identidad, el mapa de etiquetas y la selección de LFW. Cada NPZ local guarda las imágenes `x`, las etiquetas `y`, los nombres `classes`, los identificadores en el cargador `sample_ids` y los índices globales `train`, `val` y `test`, que apuntan a las filas de `x` e `y`.
 
@@ -60,6 +60,12 @@ Con `data/olivetti.npz` y `data/lfw.npz` preparados, ejecuta desde la raíz del 
 
 La ejecución original se guardó en `.local/i1-2026-12-13.99bQSn/`. Por ejemplo, `lfw-cvae-d64/metricas.json` contiene las métricas de esa representación, y los subdirectorios `cnn1d/` y `fcn1d/` contienen sus estudios y checkpoints. La descarga reúne los 12 directorios, los 36 checkpoints y el registro de ejecución. [Descargar el piloto completo](https://github.com/Gael-OC/DL-2026-02-L03/releases/download/piloto-i1-2026-12-13/piloto-i1-2026-12-13.tar.gz) · [Tiempos y métricas por combinación](docs/tiempos-piloto-i1.csv).
 
+
+<br>
+
+## Documentación J2 / I2
+El [detalle de la app](PLAN_LABORATORIO.md) contiene lo necesario para ejecutar y probar la app
+
 ## Salida de las pruebas de J1
 
 ```text
@@ -69,7 +75,7 @@ d=64 | tipo=cnn1d | logits=(4, 5) | loss=1.8132 | params=11925
 d=64 | tipo=fcn1d | logits=(4, 5) | loss=1.6744 | params=4421
 ```
 
-## Justificación técnica breve de esta rama (canales, kernels y parámetros)
+## Justificación técnica breve de J1 (canales, kernels y parámetros)
 - Canales y kernels en cnn1d:
 Con width=16 y kernel=3 (y padding=1), la primera convolución analiza ventanas locales de 3 coordenadas latentes generando 16 mapas de características, y la segunda pasa de 16 a 32 (2 * width) canales manteniendo la longitud d (32 o 64) para conservar la posición de cada coordenada antes de Flatten. El Dropout(0.2) tras Flatten ayuda a reducir el sobreajuste en la proyección lineal final hacia C clases.
 - Canales y kernels en fcn1d (tsai):

@@ -17,7 +17,7 @@ Cada fila indica si hay dependencias y cuáles son. Las fechas son metas interna
 | J2. Implementar la interfaz web | Johan | 13 dic. | Ninguna | Completada | Entregar la interfaz Streamlit. Probar selectores, original, reconstrucción, identidad real y predicción con las respuestas de prueba de la sección 2. |
 | I1. Unir código y ejecutar el piloto | Ambos | 12 dic. | G1, G2, G3 y J1 | Completada | Piloto del 13 dic. con 12 representaciones y 24 trials base completados en TRAIN y VAL. [Tiempos y métricas del piloto](docs/tiempos-piloto-i1.csv). |
 | G4. Ejecutar los estudios Optuna | Gael | 14 dic. | I1 | Pendiente | Completar los 24 estudios. Registrar los 240 trials previstos, sus estados, la configuración ganadora y su checkpoint. |
-| I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | En progreso | Conectar el catálogo y la función de inferencia. Comprobar que la web reproduce la predicción del ejecutor con pesos del piloto. |
+| I2. Conectar y verificar la web | Ambos | 14 dic. | J2 e I1 | Completada | Conectar el catálogo y la función de inferencia. Comprobar que la web reproduce la predicción del ejecutor con pesos del piloto. |
 | G5. Evaluar con tres semillas | Gael | 15 dic. | G4 | Pendiente | Congelar la selección, entrenar las configuraciones con 42, 123 y 2026 y verificar las 72 evaluaciones finales en TEST. |
 | G6. Preparar evidencia para el informe | Gael | 15 dic. | G5 | Pendiente | Generar tablas, figuras y un índice que relacione cada resultado con su configuración y corrida. |
 | G7. Redactar el informe | Gael | 16–17 dic. | G6 | Pendiente | PDF en el formato del curso, cotejado con las tablas y figuras finales. |
