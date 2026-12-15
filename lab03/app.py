@@ -89,32 +89,44 @@ def mostrar_app(catalogo: CatalogoFn, predecir: PredecirFn) -> None:
         st.info(f"No hay índices de fotografías disponibles para la base '{base_sel}'.")
         return
 
-    ejecutar = st.button("Ejecutar predicción", type="primary")
-    if not ejecutar:
+    firma_actual = (base_sel, encoder_sel, int(dim_sel), clf_sel, int(foto_sel))
+    if st.session_state.get("ultima_firma") != firma_actual:
+        st.session_state.pop("ultimo_resultado", None)
+        st.session_state["ultima_firma"] = firma_actual
+
+    if st.button("Ejecutar predicción", type="primary"):
+        st.session_state.pop("ultimo_resultado", None)
+        try:
+            resultado = predecir(*firma_actual)
+            original = _validar_imagen_64x64(resultado["original"], "original")
+            reconstruccion = _validar_imagen_64x64(resultado["reconstruccion"], "reconstruccion")
+            identidad_real = str(resultado["identidad_real"])
+            identidad_predicha = str(resultado["identidad_predicha"])
+            st.session_state["ultimo_resultado"] = {
+                "original": original,
+                "reconstruccion": reconstruccion,
+                "identidad_real": identidad_real,
+                "identidad_predicha": identidad_predicha,
+            }
+        except (ValueError, FileNotFoundError) as exc:
+            st.error(f"Error de validación o artefactos: {exc}")
+            return
+        except KeyError as exc:
+            st.error(f"La respuesta de `predecir` omitió una clave requerida: {exc}")
+            return
+        except Exception as exc:
+            st.error(f"Error inesperado durante la inferencia: {exc}")
+            return
+
+    guardado = st.session_state.get("ultimo_resultado")
+    if guardado is None:
         st.info("Selecciona los parámetros en orden y presiona **Ejecutar predicción**.")
         return
 
-    try:
-        resultado = predecir(
-            base_sel,
-            encoder_sel,
-            int(dim_sel),
-            clf_sel,
-            int(foto_sel),
-        )
-        original = _validar_imagen_64x64(resultado["original"], "original")
-        reconstruccion = _validar_imagen_64x64(resultado["reconstruccion"], "reconstruccion")
-        identidad_real = str(resultado["identidad_real"])
-        identidad_predicha = str(resultado["identidad_predicha"])
-    except (ValueError, FileNotFoundError) as exc:
-        st.error(f"Error de validación o artefactos: {exc}")
-        return
-    except KeyError as exc:
-        st.error(f"La respuesta de `predecir` omitió una clave requerida: {exc}")
-        return
-    except Exception as exc:
-        st.error(f"Error inesperado durante la inferencia: {exc}")
-        return
+    original = guardado["original"]
+    reconstruccion = guardado["reconstruccion"]
+    identidad_real = guardado["identidad_real"]
+    identidad_predicha = guardado["identidad_predicha"]
 
     coincide = identidad_real == identidad_predicha
     st.markdown("### Resultado de inferencia")
@@ -123,13 +135,17 @@ def mostrar_app(catalogo: CatalogoFn, predecir: PredecirFn) -> None:
     m2.metric("Identidad predicha", identidad_predicha)
     m3.metric("Coincidencia", "Acierto" if coincide else "Error")
 
-    img_col1, img_col2 = st.columns(2)
-    with img_col1:
-        st.markdown("**Imagen original (64×64)**")
-        st.image(original, clamp=True, width="stretch")
-    with img_col2:
-        st.markdown("**Reconstrucción del autoencoder (64×64)**")
-        st.image(reconstruccion, clamp=True, width="stretch")
+    mostrar_diff = st.checkbox("Mostrar mapa de error absoluto de reconstrucción", value=False)
+    columnas = st.columns(3 if mostrar_diff else 2)
+    columnas[0].markdown("**Original (64×64)**")
+    columnas[0].image(original, clamp=True, width="stretch")
+    columnas[1].markdown("**Reconstrucción (64×64)**")
+    columnas[1].image(reconstruccion, clamp=True, width="stretch")
+    if mostrar_diff:
+        error_abs = np.abs(original - reconstruccion)
+        error_abs /= max(float(error_abs.max()), 1e-6)
+        columnas[2].markdown("**Error absoluto normalizado**")
+        columnas[2].image(error_abs, clamp=True, width="stretch")
 
 
 def _cargar_funciones_reales() -> tuple[CatalogoFn, PredecirFn]:
