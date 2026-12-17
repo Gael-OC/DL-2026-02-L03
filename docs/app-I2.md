@@ -15,7 +15,7 @@ Selecciona la base, el encoder, la dimensión, el clasificador y la foto. Pulsa 
 Si la app corre en un servidor con un equipo puente, reemplaza los usuarios, nombres de host y puerto en este comando y abre `http://localhost:8501` en tu navegador local.
 
 ```sh
-ssh -N -J usuario_puente@host_puente:22 -L 8501:localhost:8501 usuario@servidor
+ssh -J usuario_puente@host_puente:puerto_puente -L 8501:localhost:8501 usuario@servidor
 ```
 
 ## Verificar la inferencia
